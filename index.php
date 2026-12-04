@@ -1,3 +1,3 @@
 <?php
-// Začetna stran: scroll landing (staro začetno stran najdeš v index-staro.php)
+// Začetna stran: scroll landing
 include __DIR__ . "/landing.php";

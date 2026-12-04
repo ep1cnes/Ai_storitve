@@ -20,8 +20,9 @@ CREATE TABLE uporabniki (
   ustvarjen DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_slovenian_ci;
 
-INSERT INTO uporabniki (ime, email, geslo, vloga) VALUES
-('Miha', 'miha.bartelj@gmail.com', '$2y$10$6iyBXPboiP3W7LRwHKBt9.f9JwcL4XwugTvLM6RCWzdwd0Kj3xGJG', 'admin');
+-- Admin račun ni vključen. Po uvozu se registriraj na strani (registracija.php ali Prijava z Google),
+-- nato v phpMyAdmin zaženi (vpiši svoj email):
+-- UPDATE uporabniki SET vloga = 'admin' WHERE email = 'tvoj@email.si';
 
 CREATE TABLE prompti (
   id             INT AUTO_INCREMENT PRIMARY KEY,
