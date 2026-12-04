@@ -1,0 +1,8 @@
+  hero-far-m.png: waiting (0s)
+  hero-far-m.png: waiting (4s)
+  hero-far-m.png: waiting (10s)
+  hero-far-m.png: waiting (16s)
+  hero-far-m.png: waiting (24s)
+  hero-far-m.png: waiting (34s)
+  hero-far-m.png: waiting (47s)
+scrollcraft/builds/ai-storitve/out/hero-far-m.png

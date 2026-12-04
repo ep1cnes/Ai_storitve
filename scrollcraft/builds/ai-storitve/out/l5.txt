@@ -1,0 +1,8 @@
+  bg-close.png: waiting (0s)
+  bg-close.png: waiting (4s)
+  bg-close.png: waiting (10s)
+  bg-close.png: waiting (16s)
+  bg-close.png: waiting (24s)
+  bg-close.png: waiting (34s)
+  bg-close.png: waiting (46s)
+scrollcraft/builds/ai-storitve/out/bg-close.png

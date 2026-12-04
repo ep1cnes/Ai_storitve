@@ -1,0 +1,19 @@
+<footer class="site-footer">
+    <div class="footer-content">
+        <a class="footer-mark" href="index.php">AI Storitve</a>
+        <nav class="footer-links" aria-label="Noga">
+            <a href="prompti.php">Prompti</a>
+            <a href="knjiznica.php">Knjižnica</a>
+            <a href="orodja.php">Orodja</a>
+            <a href="tutorials.php">Tutoriali</a>
+        </nav>
+        <div class="socials">
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">TikTok</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,320 @@
+/* AI Storitve, podstrani. Isti slog kot začetna stran (landing/landing.css).
+   style-v2.css ostaja kot rezerva, a ni več vključen. */
+
+:root {
+    --canvas: #0c0a0b;
+    --surface: #1a1517;
+    --card: #201a1c;
+    --ink: #f4eeeb;
+    --ink-soft: #b3a6a8;
+    --accent: #eeb0a2;
+    --accent-hover: #f6c4b8;
+    --accent-ink: #1c1012;
+    --danger: #e0786b;
+    --hair: color-mix(in oklab, var(--ink) 12%, transparent);
+    --hair-strong: color-mix(in oklab, var(--ink) 22%, transparent);
+    --edge: inset 0 1px 0 color-mix(in oklab, var(--ink) 10%, transparent);
+    --shadow: 0 2px 4px hsl(340 30% 2% / 0.24), 0 12px 28px -8px hsl(340 30% 2% / 0.5);
+    --display: "Bricolage Grotesque", "Geist", system-ui, sans-serif;
+    --text: "Geist", system-ui, sans-serif;
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --gutter: clamp(1.25rem, 5vw, 5.5rem);
+    --bar-h: 4rem;
+    --r: 20px;
+    --r-sm: 12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-h) + 1rem); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    background: var(--canvas); color: var(--ink);
+    font-family: var(--text); font-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem); line-height: 1.62;
+    -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+body::after { /* zrnatost, da temna podlaga ne pasi */
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 3; opacity: 0.045;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+button, input, textarea { font: inherit; color: inherit; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+:root { caret-color: var(--accent); accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+@supports (scrollbar-color: auto) { html { scrollbar-color: color-mix(in oklab, var(--ink) 26%, transparent) transparent; scrollbar-width: thin; } }
+
+/* ---------------------------------------------------------------- gumbi */
+.btn, .submit-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 3rem; padding: 0 1.5rem; border: 0; border-radius: 999px;
+    font-weight: 600; font-size: 0.95rem; letter-spacing: 0.01em; white-space: nowrap;
+    text-decoration: none; cursor: pointer;
+    transition: transform 160ms var(--ease), background-color 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+.btn:active, .submit-btn:active { transform: scale(0.97); }
+.btn--accent, .submit-btn { background: var(--accent); color: var(--accent-ink); }
+.btn--accent:hover, .submit-btn:hover { background: var(--accent-hover); }
+.btn--sm { min-height: 2.5rem; padding: 0 1rem; }
+
+/* ------------------------------------------------------------ glava */
+.bar {
+    position: sticky; top: 0; z-index: 60; height: var(--bar-h);
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding-inline: var(--gutter);
+    background: var(--canvas);
+    box-shadow: 0 1px 0 var(--hair);
+}
+.bar__mark { font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; text-decoration: none; justify-self: start; }
+.tabs { display: flex; gap: 0.25rem; height: var(--bar-h); }
+.tabs__tab {
+    position: relative; display: flex; align-items: center; padding: 0 1rem;
+    font-size: 0.95rem; font-weight: 500; color: var(--ink-soft); text-decoration: none;
+    transition: color 160ms var(--ease);
+}
+.tabs__tab::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+    background: var(--accent); transform: scaleX(0); transform-origin: 0 0;
+    transition: transform 360ms var(--ease);
+}
+.tabs__tab:hover, .tabs__tab[aria-current="page"] { color: var(--ink); }
+.tabs__tab[aria-current="page"]::after { transform: scaleX(1); }
+.tabs__tab:focus-visible { outline-offset: -6px; }
+.tabs__tab--m { display: none; }
+.bar__end { justify-self: end; display: flex; align-items: center; gap: 1rem; }
+.bar__link, .bar__user { font-size: 0.95rem; color: var(--ink-soft); text-decoration: none; white-space: nowrap; }
+.bar__link:hover, .bar__link[aria-current="page"] { color: var(--ink); }
+.bar__user { color: var(--ink); }
+.badge {
+    display: inline-block; vertical-align: middle; margin-left: 0.4rem; padding: 0.15rem 0.5rem;
+    border-radius: 999px; background: color-mix(in oklab, var(--accent) 18%, transparent);
+    color: var(--accent); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em;
+}
+
+/* --------------------------------------------------------- vsebina */
+.main-content, body > .container { flex: 1; }
+.main-content { padding: clamp(3rem, 7vw, 6rem) 0 clamp(4rem, 8vw, 7rem); }
+.container { width: 100%; max-width: 62rem; margin-inline: auto; padding-inline: var(--gutter); }
+body > .container { padding-top: clamp(3rem, 7vw, 6rem); padding-bottom: clamp(4rem, 8vw, 7rem); }
+.container.narrow { max-width: 32rem; }
+
+.page-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); animation: rise 620ms var(--ease) both; }
+.page-title {
+    font-family: var(--display); font-weight: 600; margin: 0;
+    font-size: clamp(2.4rem, 1.6rem + 3.2vw, 4.4rem); line-height: 1; letter-spacing: -0.04em;
+    text-wrap: balance;
+}
+.page-lede { margin: 1rem 0 0; color: var(--ink-soft); max-width: 46ch; font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem); text-wrap: pretty; }
+.section-title {
+    font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 1.25rem + 1vw, 2.1rem);
+    letter-spacing: -0.03em; line-height: 1.1; margin: clamp(3rem, 6vw, 5rem) 0 1.5rem;
+}
+.admin-gap { margin-top: clamp(3.5rem, 7vw, 6rem); }
+
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+.prompt-card, .tool-card, .tutorial-card, .featured-video-card, .prompt-form { animation: rise 620ms var(--ease) both; }
+.prompt-card:nth-child(2), .tool-card:nth-child(2), .tutorial-card:nth-child(2) { animation-delay: 60ms; }
+.prompt-card:nth-child(3), .tool-card:nth-child(3), .tutorial-card:nth-child(3) { animation-delay: 120ms; }
+.prompt-card:nth-child(n+4), .tool-card:nth-child(n+4) { animation-delay: 180ms; }
+@media (prefers-reduced-motion: reduce) {
+    .page-head, .prompt-card, .tool-card, .tutorial-card, .featured-video-card, .prompt-form { animation-name: fade; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+}
+
+/* ---------------------------------------------------- kartice promptov */
+.prompt-card {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem;
+    margin-bottom: 1rem; padding: 1.5rem 1.75rem;
+    background: var(--card); border-radius: var(--r);
+    box-shadow: var(--edge), var(--shadow);
+}
+.prompt-content { flex: 1; min-width: 0; }
+.prompt-title {
+    font-family: var(--display); font-weight: 600; font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.45rem);
+    letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.6rem; cursor: pointer;
+}
+.prompt-title:hover { color: var(--accent); }
+.prompt-text {
+    color: var(--ink-soft); font-size: 0.95rem; line-height: 1.7;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    overflow-wrap: anywhere;
+}
+.prompt-card.expanded .prompt-text { display: block; -webkit-line-clamp: unset; overflow: visible; color: var(--ink); white-space: pre-line; }
+.prompt-meta { font-size: 0.8rem; letter-spacing: 0.04em; color: var(--ink-soft); margin: -0.2rem 0 0.6rem; }
+.copy-btn {
+    flex-shrink: 0; min-height: 2.5rem; padding: 0 1.1rem; border-radius: 999px; cursor: pointer;
+    background: transparent; border: 0; box-shadow: inset 0 0 0 1px var(--hair-strong);
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; color: var(--ink);
+    transition: box-shadow 160ms var(--ease), background-color 160ms var(--ease), color 160ms var(--ease);
+}
+.copy-btn:hover { box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); }
+.copy-btn:active { transform: scale(0.97); }
+.copy-btn.copied { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+
+/* ------------------------------------------------------------ obrazci */
+.prompt-form {
+    position: relative; display: flex; flex-direction: column;
+    padding: clamp(1.5rem, 4vw, 2.25rem); margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    background: color-mix(in oklab, var(--card) 70%, var(--canvas)); border-radius: var(--r);
+}
+.prompt-form::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    border: 1.5px dashed color-mix(in oklab, var(--accent) 70%, transparent);
+}
+.narrow .prompt-form::before { border-style: solid; border-color: var(--hair); }
+.form-title { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem); letter-spacing: -0.03em; margin: 0 0 1.25rem; }
+.prompt-form label { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin: 1rem 0 0.5rem; }
+.prompt-form input, .prompt-form textarea {
+    width: 100%; padding: 0.85rem 1rem; border-radius: var(--r-sm);
+    background: var(--canvas); border: 1px solid var(--hair-strong); color: var(--ink);
+    transition: border-color 160ms var(--ease);
+}
+.prompt-form textarea { resize: vertical; min-height: 8rem; line-height: 1.6; }
+.prompt-form input::placeholder, .prompt-form textarea::placeholder { color: color-mix(in oklab, var(--ink-soft) 80%, transparent); }
+.prompt-form input:focus, .prompt-form textarea:focus { outline: none; border-color: var(--accent); }
+.prompt-form .submit-btn { align-self: flex-start; margin-top: 1.5rem; }
+.form-note { color: var(--ink-soft); margin: 1rem 0 0; }
+.form-note a, .result-count a, .empty a { color: var(--ink); font-weight: 500; text-decoration-color: var(--accent); }
+.form-note a:hover, .result-count a:hover { color: var(--accent); }
+.form-note.center { text-align: center; margin-top: 2rem; }
+
+.alert { padding: 0.85rem 1rem; border-radius: var(--r-sm); margin-bottom: 0.75rem; font-size: 0.95rem; }
+.alert-error { background: color-mix(in oklab, var(--danger) 14%, transparent); color: #f6c3bb; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--danger) 45%, transparent); }
+.alert-ok { background: color-mix(in oklab, var(--accent) 12%, transparent); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 40%, transparent); }
+
+/* ------------------------------------------------------------- popup */
+.popup-overlay {
+    display: none; position: fixed; inset: 0; z-index: 100; padding: 1.25rem;
+    align-items: center; justify-content: center;
+    background: color-mix(in oklab, var(--canvas) 70%, transparent);
+}
+.popup-overlay.show { display: flex; }
+.popup-box {
+    width: 100%; max-width: 26rem; padding: 2rem; text-align: center;
+    background: var(--card); border-radius: var(--r); box-shadow: var(--edge), 0 24px 60px -12px hsl(340 30% 2% / 0.8);
+    animation: pop 260ms var(--ease) both;
+}
+@keyframes pop { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: none; } }
+.popup-box p { font-family: var(--display); font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 1.25rem; }
+
+/* ------------------------------------------------------------ iskanje */
+.search-bar { display: flex; gap: 0.75rem; margin-bottom: 1rem; }
+.search-bar input {
+    flex: 1; min-width: 0; min-height: 3.25rem; padding: 0 1.25rem; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--hair-strong); color: var(--ink);
+}
+.search-bar input:focus { outline: none; border-color: var(--accent); }
+.search-bar .submit-btn { min-height: 3.25rem; }
+.result-count, .empty { color: var(--ink-soft); margin: 0 0 2rem; font-size: 0.95rem; }
+
+/* ------------------------------------------------------------- orodja */
+.tools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+@media (max-width: 1100px) { .tools-grid { grid-template-columns: repeat(2, 1fr); } }
+.tool-card {
+    display: flex; flex-direction: column; padding: 0.75rem; border-radius: var(--r);
+    background: var(--surface); box-shadow: var(--edge), var(--shadow);
+    transition: transform 240ms var(--ease);
+}
+.tool-image {
+    width: 100%; aspect-ratio: 1; object-fit: contain; padding: 15%;
+    background: #f3efec; border-radius: var(--r-sm);
+}
+.tool-info { padding: 1rem 0.5rem 0.5rem; display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
+.tool-name { font-family: var(--display); font-weight: 600; font-size: 1.3rem; letter-spacing: -0.02em; }
+.tool-link { margin-top: auto; font-size: 0.95rem; text-decoration: underline; text-decoration-color: var(--hair-strong); }
+.tool-link:hover { text-decoration-color: var(--accent); color: var(--accent); }
+@media (hover: hover) and (pointer: fine) { .tool-card:hover { transform: translateY(-4px); } }
+
+/* ---------------------------------------------------------- tutoriali */
+.featured-video-card { padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--r); background: var(--surface); box-shadow: var(--edge), var(--shadow); }
+.tutorial-author { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.tutorial-title { font-family: var(--display); font-weight: 600; font-size: clamp(1.4rem, 1.2rem + 1vw, 2rem); letter-spacing: -0.03em; margin: 0.3rem 0 1.25rem; }
+.video-wrapper { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-sm); overflow: hidden; background: var(--canvas); }
+.video-wrapper iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.tutorials-grid { border-bottom: 1px solid var(--hair); }
+.tutorial-card {
+    display: grid; grid-template-columns: 8rem 1fr auto; align-items: baseline; gap: 1rem;
+    padding: 1.4rem 0; border-top: 1px solid var(--hair);
+}
+.tutorial-card .tutorial-title { margin: 0; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem); font-weight: 500; transition: transform 240ms var(--ease), color 160ms var(--ease); }
+.tutorial-link { font-size: 0.95rem; color: var(--ink-soft); text-decoration-color: var(--hair-strong); }
+.tutorial-link:hover { color: var(--accent); }
+@media (hover: hover) and (pointer: fine) { .tutorial-card:hover .tutorial-title { transform: translateX(8px); color: var(--accent); } }
+
+/* -------------------------------------------------------------- admin */
+.admin-card { flex-direction: column; align-items: stretch; }
+.admin-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--hair); }
+.admin-actions form { margin: 0; }
+.admin-btn {
+    min-height: 2.5rem; padding: 0 1rem; border-radius: 999px; border: 0; cursor: pointer;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; color: var(--ink);
+    background: transparent; box-shadow: inset 0 0 0 1px var(--hair-strong);
+    transition: box-shadow 160ms var(--ease), background-color 160ms var(--ease), color 160ms var(--ease);
+}
+.admin-btn:hover { box-shadow: inset 0 0 0 1px var(--ink-soft); }
+.admin-btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.btn-primary:hover { background: var(--accent-hover); box-shadow: none; }
+.btn-ok { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 60%, transparent); }
+.btn-danger { color: #f3b1a7; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--danger) 55%, transparent); }
+.btn-danger:hover { background: color-mix(in oklab, var(--danger) 16%, transparent); box-shadow: inset 0 0 0 1px var(--danger); }
+.btn-muted { color: var(--ink-soft); }
+
+/* -------------------------------------------------------------- noga */
+.site-footer { border-top: 1px solid var(--hair); background: #110e10; }
+.footer-content {
+    max-width: 62rem; margin-inline: auto; padding: 2.5rem var(--gutter);
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem 2.5rem;
+    font-size: 0.9rem; color: var(--ink-soft);
+}
+.footer-mark { font-family: var(--display); font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+.footer-links, .socials { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.socials { margin-left: auto; }
+.footer-content a:not(.footer-mark) { text-decoration: none; }
+.footer-content a:hover { color: var(--ink); }
+
+/* ------------------------------------------------------------ mobilno */
+@media (max-width: 860px) {
+    :root { --bar-h: 3.5rem; }
+    .bar { height: auto; grid-template-columns: 1fr auto; grid-template-rows: 3.5rem 3rem; padding-inline: 0; }
+    .bar__mark { padding-left: var(--gutter); }
+    .bar__end { padding-right: var(--gutter); gap: 0.75rem; }
+    .bar__end .bar__link, .bar__user { display: none; }
+    .tabs { grid-column: 1 / -1; grid-row: 2; height: 3rem; overflow-x: auto; scrollbar-width: none; padding-inline: calc(var(--gutter) - 0.75rem); box-shadow: 0 -1px 0 var(--hair); }
+    .tabs__tab { padding: 0 0.75rem; white-space: nowrap; }
+    .tabs__tab--m { display: flex; color: color-mix(in oklab, var(--ink-soft) 85%, transparent); }
+    /* na telefonu prijava/odjava ostane dosegljiva kot zadnji zavihek */
+    .tabs::after { content: ""; flex: 0 0 0.5rem; }
+    html { scroll-padding-top: 7.5rem; }
+
+    .prompt-card { flex-direction: column; padding: 1.25rem; }
+    .copy-btn { align-self: flex-start; }
+    .search-bar { flex-direction: column; }
+    .tutorial-card { grid-template-columns: 1fr auto; }
+    .tutorial-card .tutorial-author { grid-column: 1 / -1; }
+    .tools-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+    .tool-name { font-size: 1.1rem; }
+    .socials { margin-left: 0; }
+}
+
+/* ---- Prijava z Google ---- */
+.google-btn { display: flex; align-items: center; justify-content: center; gap: 0.7rem; width: 100%;
+  min-height: 3rem; padding: 0.75rem 1rem; border-radius: 999px; background: #f4eeeb; color: #1c1012;
+  font-weight: 600; text-decoration: none; transition: background 160ms ease; }
+.google-btn:hover { background: #fff; }
+.google-btn:focus-visible { outline: 2px solid var(--accent, #eeb0a2); outline-offset: 3px; }
+.form-or { display: flex; align-items: center; gap: 0.8rem; margin: 1.25rem 0 0.25rem; color: var(--ink-soft, #b3a6a8); font-size: 0.85rem; }
+.form-or::before, .form-or::after { content: ""; flex: 1; height: 1px; background: rgb(244 238 235 / 0.14); }
+
+/* ---- Fotografsko ozadje podstrani (isti posnetki kot na prvi strani) ---- */
+.page-plate { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.page-plate img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 75% 50%; opacity: 0.42;
+  -webkit-mask-image: linear-gradient(to right, transparent 20%, #000 70%); mask-image: linear-gradient(to right, transparent 20%, #000 70%); }
+.page-plate::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, var(--canvas, #0c0a0b) 100%); }
+.page-plate--hero-far img { opacity: 0.5; }
+@media (max-width: 860px) {
+  .page-plate img { opacity: 0.3; object-position: 70% 50%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 70%); mask-image: linear-gradient(to bottom, #000 0%, transparent 70%); }
+}
