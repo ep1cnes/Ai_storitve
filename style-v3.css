@@ -273,6 +273,21 @@ body > .container { padding-top: clamp(3rem, 7vw, 6rem); padding-bottom: clamp(4
 .footer-content a:not(.footer-mark) { text-decoration: none; }
 .footer-content a:hover { color: var(--ink); }
 
+/* ------------------------------------------------- pravne strani */
+.prose { max-width: 42rem; padding-bottom: clamp(3rem, 6vw, 5rem); animation: rise 620ms var(--ease) 80ms both; }
+.prose h2 { font-family: var(--display); font-weight: 600; font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.45rem); letter-spacing: -0.015em; margin: 2.5rem 0 0.75rem; }
+.prose p, .prose li { color: var(--ink-soft); text-wrap: pretty; }
+.prose p { margin: 0 0 1rem; }
+.prose ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+.prose li { margin-bottom: 0.5rem; }
+.prose li::marker { color: var(--accent); }
+.prose strong { color: var(--ink); font-weight: 600; }
+.prose a { color: var(--accent); }
+.prose a:hover { color: var(--accent-hover); }
+.prose__meta { font-size: 0.9rem; }
+.form-legal { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--ink-soft); text-align: center; }
+.form-legal a { color: var(--ink); }
+
 /* ------------------------------------------------------------ mobilno */
 @media (max-width: 860px) {
     :root { --bar-h: 3.5rem; }

@@ -269,6 +269,8 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
         </div>
         <footer class="foot">
           <span>AI Storitve</span>
+          <a href="zasebnost.php">Zasebnost</a>
+          <a href="pogoji.php">Pogoji uporabe</a>
           <?php if ($prijavljen): ?><a href="odjava.php">Odjava</a><?php endif; ?>
           <?php if (je_admin()): ?><a href="admin.php">Admin meni</a><?php endif; ?>
         </footer>

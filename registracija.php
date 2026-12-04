@@ -72,6 +72,7 @@ include "glava.php";
             <input type="password" id="geslo2" name="geslo2" minlength="8" required>
 
             <button type="submit" class="submit-btn">Registracija</button>
+            <p class="form-legal">Z registracijo se strinjaš s <a href="pogoji.php">Pogoji uporabe</a> in <a href="zasebnost.php">Politiko zasebnosti</a>.</p>
             <p class="form-note">Že imaš račun? <a href="prijava.php">Prijavi se</a></p>
         </form>
     </div>

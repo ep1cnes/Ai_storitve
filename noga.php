@@ -6,6 +6,8 @@
             <a href="knjiznica.php">Knjižnica</a>
             <a href="orodja.php">Orodja</a>
             <a href="tutorials.php">Tutoriali</a>
+            <a href="zasebnost.php">Zasebnost</a>
+            <a href="pogoji.php">Pogoji uporabe</a>
         </nav>
         <div class="socials">
             <a href="#">Facebook</a>
