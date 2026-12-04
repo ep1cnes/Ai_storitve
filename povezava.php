@@ -30,7 +30,7 @@ function nalozi_nastavitve() {
 // DATABASE_URL iz okolja (Render) ali iz .env.local v mapi projekta (ga zapiše `neon init`)
 function neon_url() {
     $url = getenv("DATABASE_URL");
-    if ($url) return $url;
+    if ($url) return pocisti_url($url);
     foreach ([__DIR__ . "/.env.local", __DIR__ . "/.env"] as $env) {
         if (!is_readable($env)) continue;
         foreach (file($env, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $vrstica) {
@@ -40,9 +40,20 @@ function neon_url() {
     return "";
 }
 
+// Odstrani pogoste napake pri lepljenju: presledke, narekovaje, "DATABASE_URL=" ali "psql " na začetku
+function pocisti_url($url) {
+    $url = trim($url);
+    $url = preg_replace('/^(psql\s+)?(DATABASE_URL\s*=\s*)?/i', '', $url);
+    return trim($url, " 	
+\"'");
+}
+
 // PDO za Neon iz naslova postgresql://uporabnik:geslo@streznik/baza?sslmode=require
 function pdo_neon($url) {
     $d = parse_url($url);
+    if (empty($d["host"]) || !preg_match('/^postgres(ql)?$/', $d["scheme"] ?? "")) {
+        throw new PDOException("DATABASE_URL ni veljaven postgresql:// naslov");
+    }
     parse_str($d["query"] ?? "", $q);
     // Starejši libpq (npr. v XAMPP) ne pošlje SNI, zato Neonu endpoint povemo sami
     $endpoint = preg_replace('/-pooler$/', '', strtok($d["host"], "."));
@@ -78,7 +89,7 @@ function db() {
         }
     } catch (PDOException $e) {
         error_log("Napaka baze: " . $e->getMessage());
-        die("Napaka pri povezavi z bazo. Poskusi znova čez nekaj trenutkov.");
+        die("Napaka pri povezavi z bazo. Poskusi znova čez nekaj trenutkov. (koda: " . koda_napake($e->getMessage()) . ")");
     }
     return $pdo;
 }
@@ -92,4 +103,18 @@ function poizvedba($sql, $parametri = []) {
     $stmt = db()->prepare($sql);
     $stmt->execute($parametri);
     return $stmt;
+}
+
+// Kratka koda napake brez skrivnosti, da je težavo mogoče najti tudi brez logov
+function koda_napake($sporocilo) {
+    $vzorci = [
+        "gonilnik"  => "/could not find driver/i",
+        "naslov"    => "/ni veljaven|invalid|missing \"=\"|could not translate host/i",
+        "geslo"     => "/password authentication failed|password/i",
+        "endpoint"  => "/endpoint/i",
+        "ssl"       => "/ssl|channel.binding/i",
+        "omrezje"   => "/timeout|timed out|could not connect|connection refused|network/i",
+    ];
+    foreach ($vzorci as $koda => $re) if (preg_match($re, $sporocilo)) return $koda;
+    return "drugo";
 }
