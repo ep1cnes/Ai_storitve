@@ -1,7 +1,0 @@
-  bg-lib.png: waiting (0s)
-  bg-lib.png: waiting (4s)
-  bg-lib.png: waiting (10s)
-  bg-lib.png: waiting (16s)
-  bg-lib.png: waiting (24s)
-  bg-lib.png: waiting (34s)
-scrollcraft/builds/ai-storitve/out/bg-lib.png

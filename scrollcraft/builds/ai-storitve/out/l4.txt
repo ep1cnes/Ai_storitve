@@ -1,9 +1,0 @@
-  bg-users.png: waiting (0s)
-  bg-users.png: waiting (4s)
-  bg-users.png: waiting (10s)
-  bg-users.png: waiting (16s)
-  bg-users.png: waiting (24s)
-  bg-users.png: waiting (34s)
-  bg-users.png: waiting (46s)
-  bg-users.png: waiting (62s)
-scrollcraft/builds/ai-storitve/out/bg-users.png
