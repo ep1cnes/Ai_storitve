@@ -32,21 +32,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     if (!$napake) {
-        $stmt = mysqli_prepare($povezava, "SELECT id FROM uporabniki WHERE email = ?");
-        mysqli_stmt_bind_param($stmt, "s", $email);
-        mysqli_stmt_execute($stmt);
-        mysqli_stmt_store_result($stmt);
-        $obstaja = mysqli_stmt_num_rows($stmt) > 0;
-        mysqli_stmt_close($stmt);
+        $obstaja = (bool) poizvedba("SELECT id FROM uporabniki WHERE LOWER(email) = LOWER(?)", [$email])->fetch();
 
         if ($obstaja) {
             $napake[] = "Račun s tem emailom že obstaja.";
         } else {
             $hash = password_hash($geslo, PASSWORD_DEFAULT);
-            $stmt = mysqli_prepare($povezava, "INSERT INTO uporabniki (ime, email, geslo) VALUES (?, ?, ?)");
-            mysqli_stmt_bind_param($stmt, "sss", $ime, $email, $hash);
-            mysqli_stmt_execute($stmt);
-            mysqli_stmt_close($stmt);
+            poizvedba("INSERT INTO uporabniki (ime, email, geslo) VALUES (?, ?, ?)", [$ime, $email, $hash]);
 
             header("Location: prijava.php?registriran=1");
             exit;

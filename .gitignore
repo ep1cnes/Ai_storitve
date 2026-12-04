@@ -21,3 +21,4 @@ desktop.ini
 
 # Scrollcraft: izvirne generirane slike (stran uporablja WebP v landing/img/)
 scrollcraft/builds/*/out/
+.neon

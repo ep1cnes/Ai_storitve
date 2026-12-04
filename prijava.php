@@ -15,11 +15,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $email = trim($_POST["email"] ?? "");
     $geslo = $_POST["geslo"] ?? "";
 
-    $stmt = mysqli_prepare($povezava, "SELECT id, ime, geslo, vloga FROM uporabniki WHERE email = ?");
-    mysqli_stmt_bind_param($stmt, "s", $email);
-    mysqli_stmt_execute($stmt);
-    $uporabnik = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
-    mysqli_stmt_close($stmt);
+    $uporabnik = poizvedba("SELECT id, ime, geslo, vloga FROM uporabniki WHERE LOWER(email) = LOWER(?)", [$email])->fetch();
 
     if ($uporabnik && password_verify($geslo, $uporabnik["geslo"])) {
         session_regenerate_id(true);

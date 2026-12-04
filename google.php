@@ -80,11 +80,7 @@ if (!is_array($podatki)
 
 $email = mb_strtolower($podatki["email"]);
 
-$stmt = mysqli_prepare($povezava, "SELECT id, ime, vloga FROM uporabniki WHERE email = ?");
-mysqli_stmt_bind_param($stmt, "s", $email);
-mysqli_stmt_execute($stmt);
-$uporabnik = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
-mysqli_stmt_close($stmt);
+$uporabnik = poizvedba("SELECT id, ime, vloga FROM uporabniki WHERE LOWER(email) = LOWER(?)", [$email])->fetch();
 
 if (!$uporabnik) {
     // Nov račun. Geslo je naključno: tak uporabnik se prijavlja z Google.
@@ -93,11 +89,8 @@ if (!$uporabnik) {
     $ime = mb_substr($ime, 0, 50);
     $hash = password_hash(bin2hex(random_bytes(24)), PASSWORD_DEFAULT);
 
-    $stmt = mysqli_prepare($povezava, "INSERT INTO uporabniki (ime, email, geslo) VALUES (?, ?, ?)");
-    mysqli_stmt_bind_param($stmt, "sss", $ime, $email, $hash);
-    mysqli_stmt_execute($stmt);
-    $uporabnik = ["id" => mysqli_insert_id($povezava), "ime" => $ime, "vloga" => "uporabnik"];
-    mysqli_stmt_close($stmt);
+    poizvedba("INSERT INTO uporabniki (ime, email, geslo) VALUES (?, ?, ?)", [$ime, $email, $hash]);
+    $uporabnik = poizvedba("SELECT id, ime, vloga FROM uporabniki WHERE LOWER(email) = LOWER(?)", [$email])->fetch();
 }
 
 session_regenerate_id(true);

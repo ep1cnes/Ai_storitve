@@ -19,6 +19,7 @@ function google_redirect_uri() {
     $n = google_nastavitve();
     if (!empty($n["GOOGLE_REDIRECT_URI"])) return $n["GOOGLE_REDIRECT_URI"];
     $shema = (!empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off") ? "https" : "http";
+    if (($_SERVER["HTTP_X_FORWARDED_PROTO"] ?? "") === "https") $shema = "https"; // za proxyjem (Render)
     $mapa = rtrim(str_replace("\\", "/", dirname($_SERVER["SCRIPT_NAME"])), "/");
     return $shema . "://" . $_SERVER["HTTP_HOST"] . $mapa . "/google.php";
 }

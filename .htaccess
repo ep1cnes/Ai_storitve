@@ -1,0 +1,6 @@
+# Skrite in občutljive datoteke niso dostopne prek spleta
+<FilesMatch "^\.|\.(sql|md|log|json|lock)$|^(config|config\.example|povezava|seja|google-nastavitve|sinhroniziraj|glava|noga)\.php$|^Dockerfile$">
+    Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.(git|neon)(/|$)
+RedirectMatch 404 /(node_modules|scrollcraft)(/|$)

@@ -3,11 +3,9 @@
 include "seja.php";
 
 // Knjižnica (vrhunec strani): pravi odobreni prompti iz baze
-$rez = mysqli_query($povezava,
-    "SELECT id, naslov, besedilo FROM prompti WHERE odobren = 1 ORDER BY na_prvi_strani DESC, id LIMIT 5");
-$prompti = [];
-while ($v = mysqli_fetch_assoc($rez)) { $prompti[] = $v; }
-$st_vseh = (int) mysqli_fetch_row(mysqli_query($povezava, "SELECT COUNT(*) FROM prompti WHERE odobren = 1"))[0];
+$prompti = poizvedba(
+    "SELECT id, naslov, besedilo FROM prompti WHERE odobren = 1 ORDER BY na_prvi_strani DESC, id LIMIT 5")->fetchAll();
+$st_vseh = (int) poizvedba("SELECT COUNT(*) FROM prompti WHERE odobren = 1")->fetchColumn();
 
 $prijavljen = je_prijavljen();
 // Generirana ozadja (kie.ai) so neobvezna: stran deluje tudi brez njih

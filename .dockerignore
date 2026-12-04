@@ -1,0 +1,16 @@
+.git
+.gitignore
+.dockerignore
+.env
+.env.*
+.neon
+node_modules
+scrollcraft
+package.json
+package-lock.json
+config.php
+config.example.php
+sinhroniziraj.php
+*.sql
+*.md
+Dockerfile

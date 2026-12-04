@@ -6,17 +6,15 @@ $iskanje = trim($_GET["q"] ?? "");
 
 if ($iskanje !== "") {
     $vzorec = "%" . $iskanje . "%";
-    $stmt = mysqli_prepare($povezava,
+    $like = je_postgres() ? "ILIKE" : "LIKE"; // iskanje brez razlikovanja velikih in malih črk
+    $prompti = poizvedba(
         "SELECT id, naslov, besedilo FROM prompti
-         WHERE odobren = 1 AND (naslov LIKE ? OR besedilo LIKE ?)
-         ORDER BY (naslov LIKE ?) DESC, naslov");
-    mysqli_stmt_bind_param($stmt, "sss", $vzorec, $vzorec, $vzorec);
-    mysqli_stmt_execute($stmt);
-    $rezultat = mysqli_stmt_get_result($stmt);
+         WHERE odobren = 1 AND (naslov $like ? OR besedilo $like ?)
+         ORDER BY (naslov $like ?) DESC, naslov", [$vzorec, $vzorec, $vzorec])->fetchAll();
 } else {
-    $rezultat = mysqli_query($povezava, "SELECT id, naslov, besedilo FROM prompti WHERE odobren = 1 ORDER BY naslov");
+    $prompti = poizvedba("SELECT id, naslov, besedilo FROM prompti WHERE odobren = 1 ORDER BY naslov")->fetchAll();
 }
-$stevilo = mysqli_num_rows($rezultat);
+$stevilo = count($prompti);
 
 $naslov_strani = "Knjižnica - AI Storitev";
 include "glava.php";
@@ -42,7 +40,7 @@ include "glava.php";
         <?php endif; ?>
     </p>
 
-<?php while ($prompt = mysqli_fetch_assoc($rezultat)): ?>
+<?php foreach ($prompti as $prompt): ?>
     <div class="prompt-card">
         <div class="prompt-content">
             <div class="prompt-title"><?= e($prompt["naslov"]) ?></div>
@@ -50,7 +48,7 @@ include "glava.php";
         </div>
         <button class="copy-btn" onmouseenter="resetBtn(this)" onclick="copyText('prompt<?= $prompt["id"] ?>', this)">KOPIRAJ</button>
     </div>
-<?php endwhile; ?>
+<?php endforeach; ?>
 
 <?php if ($stevilo === 0): ?>
     <p class="empty">Ni najdenih promptov.</p>

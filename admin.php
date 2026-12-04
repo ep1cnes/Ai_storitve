@@ -31,10 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     ];
 
     if ($id > 0 && isset($poizvedbe[$akcija])) {
-        $stmt = mysqli_prepare($povezava, $poizvedbe[$akcija]);
-        mysqli_stmt_bind_param($stmt, "i", $id);
-        mysqli_stmt_execute($stmt);
-        mysqli_stmt_close($stmt);
+        poizvedba($poizvedbe[$akcija], [$id]);
     }
 
     header("Location: admin.php?ok=" . urlencode($akcija));
@@ -44,8 +41,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 $sql = "SELECT p.id, p.naslov, p.besedilo, p.na_prvi_strani, p.ustvarjen, u.ime AS avtor
         FROM prompti p LEFT JOIN uporabniki u ON u.id = p.avtor_id
         WHERE p.odobren = %d ORDER BY %s";
-$cakajoci = mysqli_fetch_all(mysqli_query($povezava, sprintf($sql, 0, "p.ustvarjen")), MYSQLI_ASSOC);
-$odobreni = mysqli_fetch_all(mysqli_query($povezava, sprintf($sql, 1, "p.na_prvi_strani DESC, p.naslov")), MYSQLI_ASSOC);
+$cakajoci = poizvedba(sprintf($sql, 0, "p.ustvarjen"))->fetchAll();
+$odobreni = poizvedba(sprintf($sql, 1, "p.na_prvi_strani DESC, p.naslov"))->fetchAll();
 
 // Gumb z akcijo (mali obrazec)
 function gumb($id, $akcija, $napis, $razred = "", $potrdi = "") {

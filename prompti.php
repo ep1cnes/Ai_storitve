@@ -8,10 +8,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && je_prijavljen()) {
     $besedilo = trim($_POST["userPrompt"] ?? "");
 
     if ($naslov !== "" && $besedilo !== "") {
-        $stmt = mysqli_prepare($povezava, "INSERT INTO prompti (naslov, besedilo, avtor_id) VALUES (?, ?, ?)");
-        mysqli_stmt_bind_param($stmt, "ssi", $naslov, $besedilo, $_SESSION["uporabnik_id"]);
-        mysqli_stmt_execute($stmt);
-        mysqli_stmt_close($stmt);
+        poizvedba("INSERT INTO prompti (naslov, besedilo, avtor_id) VALUES (?, ?, ?)",
+            [$naslov, $besedilo, (int)$_SESSION["uporabnik_id"]]);
     }
 
     // Preusmeritev, da osvežitev strani ne odda prompta še enkrat
@@ -20,8 +18,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && je_prijavljen()) {
 }
 
 // Na tej strani so samo odobreni prompti, ki so nastavljeni kot Primary
-$rezultat = mysqli_query($povezava,
-    "SELECT id, naslov, besedilo FROM prompti WHERE odobren = 1 AND na_prvi_strani = 1 ORDER BY id");
+$prompti = poizvedba(
+    "SELECT id, naslov, besedilo FROM prompti WHERE odobren = 1 AND na_prvi_strani = 1 ORDER BY id")->fetchAll();
 $poslano = isset($_GET["poslano"]);
 
 $naslov_strani = "Prompti - AI Storitev";
@@ -55,7 +53,7 @@ include "glava.php";
     </div>
 <?php endif; ?>
 
-<?php while ($prompt = mysqli_fetch_assoc($rezultat)): ?>
+<?php foreach ($prompti as $prompt): ?>
     <div class="prompt-card">
         <div class="prompt-content">
             <div class="prompt-title"><?= e($prompt["naslov"]) ?></div>
@@ -63,7 +61,7 @@ include "glava.php";
         </div>
         <button class="copy-btn" onmouseenter="resetBtn(this)" onclick="copyText('prompt<?= $prompt["id"] ?>', this)">KOPIRAJ</button>
     </div>
-<?php endwhile; ?>
+<?php endforeach; ?>
 
     <p class="form-note center">Več promptov najdeš v <a href="knjiznica.php">knjižnici</a>.</p>
 </div>
