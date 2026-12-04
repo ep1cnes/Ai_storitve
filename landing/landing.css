@@ -408,3 +408,18 @@ html.is-jumping main { opacity: 0; }
 .plate--tut img { object-position: 75% 55%; opacity: 0.4; }
 .lib__stage > *, .deck > * { min-width: 0; }
 .deck { grid-template-columns: minmax(0, 1fr); }
+
+/* ---- Seamless joins between sections ---- */
+/* one canvas colour everywhere, so no edge shows where sections meet */
+:root { --g-tools: #0c0a0b; --g-lib: #0c0a0b; }
+/* hero: the far plane drifts up on scroll, so it is taller than the stage and never shows a gap */
+.hero__far { inset: -8px -8px -48px; }
+/* library: the plate covers the whole section, including its padding */
+.lib { isolation: isolate; }
+.lib__stage { position: static; isolation: auto; background: transparent; }
+/* plates fade out at the top and bottom, so each picture blends into the next section */
+.plate::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, var(--g-hero) 0, transparent 22%, transparent 78%, var(--g-hero) 100%); }
+/* hero: the far plane fades into the canvas at the bottom of the stage */
+.hero__far::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent 62%, var(--g-hero) calc(100% - 48px)); }
