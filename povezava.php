@@ -44,7 +44,7 @@ function neon_url() {
 function pocisti_url($url) {
     $url = trim($url);
     $url = preg_replace('/^(psql\s+)?(DATABASE_URL\s*=\s*)?/i', '', $url);
-    return trim($url, " 	
+    return trim($url, " 	
 \"'");
 }
 
@@ -56,7 +56,7 @@ function pdo_neon($url) {
     }
     parse_str($d["query"] ?? "", $q);
     // Starejši libpq (npr. v XAMPP) ne pošlje SNI, zato Neonu endpoint povemo sami
-    $endpoint = preg_replace('/-pooler$/', '', strtok($d["host"], "."));
+    $endpoint = strtok($d["host"], "."); // celo prvo ime (tudi -pooler), da se ujema s SNI na novejšem libpq
     $dsn = sprintf("pgsql:host=%s;port=%d;dbname=%s;sslmode=%s;options='endpoint=%s'",
         $d["host"], $d["port"] ?? 5432, ltrim($d["path"] ?? "/neondb", "/"), $q["sslmode"] ?? "require", $endpoint);
     return new PDO($dsn, urldecode($d["user"] ?? ""), urldecode($d["pass"] ?? ""), [
@@ -111,7 +111,7 @@ function koda_napake($sporocilo) {
         "gonilnik"  => "/could not find driver/i",
         "naslov"    => "/ni veljaven|invalid|missing \"=\"|could not translate host/i",
         "geslo"     => "/password authentication failed|password/i",
-        "endpoint"  => "/endpoint/i",
+        "endpoint"  => "/endpoint|SNI|project name/i",
         "ssl"       => "/ssl|channel.binding/i",
         "omrezje"   => "/timeout|timed out|could not connect|connection refused|network/i",
     ];
