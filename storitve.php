@@ -13,7 +13,7 @@ $kategorije = storitve();
             <p class="page-lede">Slike, videi in avtomatizacija z AI. <?= stripe_omogocen() ? "Izberi paket, klikni Naroči in plačaj s kartico. Pri cenah z »od« ti najprej pošljemo ponudbo." : "Izberi paket in klikni Naroči. Pošlješ povpraševanje, mi pa ti odgovorimo po emailu." ?></p>
             <nav class="cat-jump" aria-label="Kategorije storitev">
                 <?php foreach ($kategorije as $kljuc => $k): ?>
-                    <a href="#<?= $kljuc ?>"><?= e($k["naslov"]) ?></a>
+                    <a href="#<?= e($kljuc) ?>"><?= e($k["naslov"]) ?></a>
                 <?php endforeach; ?>
             </nav>
         </header>
@@ -23,9 +23,9 @@ $kategorije = storitve();
         <?php endif; ?>
 
         <?php foreach ($kategorije as $kljuc => $k): ?>
-        <section class="cat" id="<?= $kljuc ?>" aria-labelledby="<?= $kljuc ?>-naslov">
+        <section class="cat" id="<?= e($kljuc) ?>" aria-labelledby="<?= e($kljuc) ?>-naslov">
             <header class="cat__head">
-                <h2 class="cat__title" id="<?= $kljuc ?>-naslov"><?= e($k["naslov"]) ?></h2>
+                <h2 class="cat__title" id="<?= e($kljuc) ?>-naslov"><?= e($k["naslov"]) ?></h2>
                 <p class="cat__lede"><?= e($k["opis"]) ?></p>
             </header>
 
@@ -43,7 +43,7 @@ $kategorije = storitve();
                         <span class="tier__qty"><?= e($p["kolicina"]) ?></span>
                         <span class="tier__price"><?= e($p["cena"]) ?></span>
                         <span class="tier__unit"><?= $p["enota"] !== "" ? e($p["enota"]) : "&nbsp;" ?></span>
-                        <a class="tier__cta" href="narocilo.php?paket=<?= $p["id"] ?>">Naroči</a>
+                        <a class="tier__cta" href="narocilo.php?paket=<?= (int)$p["id"] ?>">Naroči</a>
                     </li>
                     <?php endforeach; ?>
                 </ul>

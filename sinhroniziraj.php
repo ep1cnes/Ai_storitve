@@ -83,7 +83,7 @@ function prenesi_storitve(PDO $iz, PDO $v) {
 // Uporabniki, prompti ter (če že obstajajo v izvoru) naročila in tiketi
 function prenesi(PDO $iz, PDO $v) {
     return kopiraj($iz, $v, [
-        "uporabniki" => "id, ime, email, geslo, vloga, ustvarjen",
+        "uporabniki" => "id, ime, email, geslo, vloga, ustvarjen, email_potrjen",
         "prompti"    => "id, naslov, besedilo, odobren, na_prvi_strani, avtor_id, ustvarjen",
         "narocila"   => "id, paket_id, storitev, paket, cena, cena_centi, mesecno, uporabnik_id, ime, email, opis, status, stripe_seja, ustvarjeno, izbrisano",
         "tiketi"     => "id, uporabnik_id, ime, email, zadeva, sporocilo, status, ustvarjen",

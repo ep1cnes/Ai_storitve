@@ -130,3 +130,7 @@ summary.meni__link::after {
 @media (max-width: 420px) {
     .site-foot__in { gap: 2rem 1.25rem; }
 }
+
+/* Opomnik za potrditev emaila (prijavljen, email še ni potrjen) */
+.bar__link--potrdi, .meni__link--potrdi { color: var(--accent, #eeb0a2); }
+.bar__link--potrdi:hover { color: var(--ink, #f4eeeb); }

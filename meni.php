@@ -28,8 +28,9 @@ function zgornja_vrstica() {
     <div class="bar__end">
     <?php if (je_prijavljen()): ?>
         <span class="bar__user"><?= e($_SESSION["ime"]) ?><?= je_admin() ? ' <span class="badge">ADMIN</span>' : "" ?></span>
+        <?php if (!je_potrjen()): ?><a class="bar__link bar__link--potrdi" href="potrdi-email.php"<?= $tr("potrdi-email.php") ?>>Potrdi email</a><?php endif; ?>
         <?php if (je_admin()): ?><a class="bar__link" href="admin.php"<?= $tr("admin.php") ?>>Admin meni</a><?php endif; ?>
-        <a class="bar__link" href="odjava.php">Odjava</a>
+        <a class="bar__link" href="<?= e(odjava_url()) ?>">Odjava</a>
     <?php else: ?>
         <a class="bar__link" href="prijava.php"<?= $tr("prijava.php") ?>>Prijava</a>
         <a class="bar__link" href="registracija.php"<?= $tr("registracija.php") ?>>Registracija</a>
@@ -42,7 +43,7 @@ function zgornja_vrstica() {
                 <summary class="meni__link">Storitve</summary>
                 <ul class="meni__pod">
                     <?php foreach ($kategorije as $kljuc => $k): ?>
-                        <li><a href="storitve.php#<?= $kljuc ?>"><span><?= e($k["naslov"]) ?></span><small>od <?= e(kategorija_od($k)) ?></small></a></li>
+                        <li><a href="storitve.php#<?= e($kljuc) ?>"><span><?= e($k["naslov"]) ?></span><small>od <?= e(kategorija_od($k)) ?></small></a></li>
                     <?php endforeach; ?>
                     <li><a href="storitve.php"><span>Vse storitve in cene</span></a></li>
                 </ul>
@@ -54,8 +55,9 @@ function zgornja_vrstica() {
             <a class="meni__link" href="podpora.php"<?= $tr("podpora.php") ?>>Podpora</a>
             <div class="meni__racun">
             <?php if (je_prijavljen()): ?>
+                <?php if (!je_potrjen()): ?><a class="meni__link meni__link--potrdi" href="potrdi-email.php">Potrdi email</a><?php endif; ?>
                 <?php if (je_admin()): ?><a class="meni__link" href="admin.php"<?= $tr("admin.php") ?>>Admin meni</a><?php endif; ?>
-                <a class="meni__link" href="odjava.php">Odjava</a>
+                <a class="meni__link" href="<?= e(odjava_url()) ?>">Odjava</a>
             <?php else: ?>
                 <a class="meni__link" href="prijava.php"<?= $tr("prijava.php") ?>>Prijava</a>
                 <a class="meni__link" href="registracija.php"<?= $tr("registracija.php") ?>>Registracija</a>
@@ -84,7 +86,7 @@ function spodnja_vrstica() {
             <h2>Storitve</h2>
             <ul>
                 <?php foreach ($kategorije as $kljuc => $k): ?>
-                    <li><a href="storitve.php#<?= $kljuc ?>"><?= e($k["naslov"]) ?></a></li>
+                    <li><a href="storitve.php#<?= e($kljuc) ?>"><?= e($k["naslov"]) ?></a></li>
                 <?php endforeach; ?>
                 <li><a href="storitve.php">Vse storitve in cene</a></li>
             </ul>
@@ -107,7 +109,7 @@ function spodnja_vrstica() {
                 <li><a href="mailto:info@aistoritve.eu">info@aistoritve.eu</a></li>
                 <?php if (je_prijavljen()): ?>
                     <?php if (je_admin()): ?><li><a href="admin.php">Admin meni</a></li><?php endif; ?>
-                    <li><a href="odjava.php">Odjava</a></li>
+                    <li><a href="<?= e(odjava_url()) ?>">Odjava</a></li>
                 <?php else: ?>
                     <li><a href="prijava.php">Prijava</a></li>
                     <li><a href="registracija.php">Registracija</a></li>

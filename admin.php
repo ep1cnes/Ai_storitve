@@ -1,11 +1,12 @@
 <?php
 include "seja.php";
 
-// Samo za admina
+// Samo za admina s potrjenim emailom
 if (!je_admin()) {
     header("Location: prijava.php");
     exit;
 }
+zahtevaj_potrditev("admin.php");
 
 $sporocila = [
     "odobri"         => "Prompt je odobren (viden na strani Prompti).",
@@ -97,7 +98,7 @@ function datum($cas) {
 }
 
 function gumb($id, $akcija, $napis, $razred = "", $potrdi = "") {
-    $onsubmit = $potrdi ? ' onsubmit="return confirm(\'' . e($potrdi) . '\')"' : "";
+    $onsubmit = $potrdi ? ' data-potrdi="' . e($potrdi) . '"' : ""; // vpraša obrazci.js
     return '<form method="post" action="admin.php"' . $onsubmit . '>'
          . csrf_polje()
          . '<input type="hidden" name="id" value="' . (int)$id . '">'

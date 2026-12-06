@@ -2,14 +2,16 @@
 include "seja.php";
 
 // Oddaja novega prompta -> shrani v bazo (čaka na pregled, odobren = 0)
-if ($_SERVER["REQUEST_METHOD"] === "POST" && je_prijavljen()) {
+// Oddaja zahteva prijavo in potrjen email.
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
     preveri_csrf();
-    $naslov   = trim($_POST["promptName"] ?? "");
-    $besedilo = trim($_POST["userPrompt"] ?? "");
+    zahtevaj_potrditev("prompti.php#oddaj");
+    $naslov   = trim((string)($_POST["promptName"] ?? ""));
+    $besedilo = trim((string)($_POST["userPrompt"] ?? ""));
 
     if ($naslov !== "" && $besedilo !== "") {
         poizvedba("INSERT INTO prompti (naslov, besedilo, avtor_id) VALUES (?, ?, ?)",
-            [$naslov, $besedilo, (int)$_SESSION["uporabnik_id"]]);
+            [mb_substr($naslov, 0, 150), mb_substr($besedilo, 0, 10000), (int)$_SESSION["uporabnik_id"]]);
     }
 
     // Preusmeritev, da osvežitev strani ne odda prompta še enkrat
@@ -66,9 +68,9 @@ include "glava.php";
     <div class="prompt-card">
         <div class="prompt-content">
             <div class="prompt-title"><?= e($prompt["naslov"]) ?><?php if ($prompt["na_prvi_strani"]): ?> <span class="prompt-badge">Izbrano</span><?php endif; ?></div>
-            <div class="prompt-text" id="prompt<?= $prompt["id"] ?>"><?= e($prompt["besedilo"]) ?></div>
+            <div class="prompt-text" id="prompt<?= (int)$prompt["id"] ?>"><?= e($prompt["besedilo"]) ?></div>
         </div>
-        <button class="copy-btn" onmouseenter="resetBtn(this)" onclick="copyText('prompt<?= $prompt["id"] ?>', this)">KOPIRAJ</button>
+        <button type="button" class="copy-btn" data-kopiraj="prompt<?= (int)$prompt["id"] ?>">KOPIRAJ</button>
     </div>
 <?php endforeach; ?>
 
@@ -81,7 +83,13 @@ include "glava.php";
 <!-- Okno za oddajo prompta: odpre ga gumb "Predlagaj prompt" ali povezava prompti.php#oddaj -->
 <dialog class="oddaja" id="oddaj" aria-labelledby="oddaja-naslov">
     <button type="button" class="oddaja__zapri" data-zapri-oddajo aria-label="Zapri">&times;</button>
-<?php if (je_prijavljen()): ?>
+<?php if (je_prijavljen() && !je_potrjen()): ?>
+    <div class="prompt-form oddaja__form">
+        <h2 class="form-title" id="oddaja-naslov">Predlagaj prompt</h2>
+        <p class="form-note">Za oddajo prompta najprej potrdi svoj email. Pošljemo ti 6-mestno kodo.</p>
+        <a class="submit-btn" href="potrdi-email.php?naprej=<?= urlencode("prompti.php#oddaj") ?>">Potrdi email</a>
+    </div>
+<?php elseif (je_prijavljen()): ?>
     <form class="prompt-form oddaja__form" id="promptForm" method="post" action="prompti.php">
         <h2 class="form-title" id="oddaja-naslov">Predlagaj prompt</h2>
         <p class="form-note">Pregledamo ga in ga dodamo med prompte.</p>
@@ -91,7 +99,7 @@ include "glava.php";
         <input type="text" id="promptName" name="promptName" maxlength="150" placeholder="Ime tvojega prompta" required>
 
         <label for="userPrompt">Prompt</label>
-        <textarea id="userPrompt" name="userPrompt" rows="6" placeholder="Napiši prompt, ki ti deluje…" required></textarea>
+        <textarea id="userPrompt" name="userPrompt" rows="6" maxlength="10000" placeholder="Napiši prompt, ki ti deluje…" required></textarea>
 
         <button type="submit" class="submit-btn">Pošlji v pregled</button>
     </form>

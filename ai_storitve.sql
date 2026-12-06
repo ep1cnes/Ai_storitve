@@ -17,7 +17,13 @@ CREATE TABLE uporabniki (
   email     VARCHAR(255) NOT NULL UNIQUE,
   geslo     VARCHAR(255) NOT NULL,
   vloga     ENUM('uporabnik', 'admin') NOT NULL DEFAULT 'uporabnik',
-  ustvarjen DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+  ustvarjen DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  -- potrditev emaila s 6-mestno kodo (koda je shranjena samo kot hash)
+  email_potrjen TINYINT(1) NOT NULL DEFAULT 0,
+  koda_hash     VARCHAR(255) NULL,
+  koda_velja    DATETIME NULL,
+  koda_poskusi  INT NOT NULL DEFAULT 0,
+  koda_poslana  DATETIME NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_slovenian_ci;
 
 -- Admin račun ni vključen. Po uvozu se registriraj na strani (registracija.php ali Prijava z Google),

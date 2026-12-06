@@ -5,6 +5,7 @@
 function poslji_email($za, $zadeva, $html, $odgovor_na = "") {
     $n = nalozi_nastavitve();
     if (empty($n["resend_api_key"]) || $za === "") return false;
+    if (preg_match('/\.invalid$/i', $za)) return false; // rezervirana domena (testni računi), pošta tja nikoli ne pride
 
     $podatki = [
         "from"    => $n["resend_od"] ?: "AI Storitve <obvestila@aistoritve.eu>",

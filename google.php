@@ -80,7 +80,7 @@ if (!is_array($podatki)
 
 $email = mb_strtolower($podatki["email"]);
 
-$uporabnik = poizvedba("SELECT id, ime, vloga FROM uporabniki WHERE LOWER(email) = LOWER(?)", [$email])->fetch();
+$uporabnik = poizvedba("SELECT id, ime, vloga, email_potrjen FROM uporabniki WHERE LOWER(email) = LOWER(?)", [$email])->fetch();
 
 if (!$uporabnik) {
     // Nov račun. Geslo je naključno: tak uporabnik se prijavlja z Google.
@@ -89,14 +89,15 @@ if (!$uporabnik) {
     $ime = mb_substr($ime, 0, 50);
     $hash = password_hash(bin2hex(random_bytes(24)), PASSWORD_DEFAULT);
 
-    poizvedba("INSERT INTO uporabniki (ime, email, geslo) VALUES (?, ?, ?)", [$ime, $email, $hash]);
-    $uporabnik = poizvedba("SELECT id, ime, vloga FROM uporabniki WHERE LOWER(email) = LOWER(?)", [$email])->fetch();
+    poizvedba("INSERT INTO uporabniki (ime, email, geslo, email_potrjen) VALUES (?, ?, ?, 1)", [$ime, $email, $hash]);
+    $uporabnik = poizvedba("SELECT id, ime, vloga, email_potrjen FROM uporabniki WHERE LOWER(email) = LOWER(?)", [$email])->fetch();
+} elseif (!$uporabnik["email_potrjen"]) {
+    // Google je email že preveril (email_verified), zato velja kot potrjen
+    poizvedba("UPDATE uporabniki SET email_potrjen = 1, koda_hash = NULL, koda_velja = NULL WHERE id = ?", [(int)$uporabnik["id"]]);
+    $uporabnik["email_potrjen"] = 1;
 }
 
-session_regenerate_id(true);
-$_SESSION["uporabnik_id"] = $uporabnik["id"];
-$_SESSION["ime"] = $uporabnik["ime"];
-$_SESSION["vloga"] = $uporabnik["vloga"];
+prijavi($uporabnik);
 
 header("Location: " . ($uporabnik["vloga"] === "admin" ? "admin.php" : "prompti.php"));
 exit;

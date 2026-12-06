@@ -15,6 +15,7 @@ require_once __DIR__ . "/meni.php";
     <link rel="stylesheet" href="<?= v("meni.css") ?>">
     <script src="<?= v("meni.js") ?>" defer></script>
     <script src="<?= v("prompti.js") ?>"></script>
+    <script src="<?= v("obrazci.js") ?>" defer></script>
 </head>
 <?php
 $_ozadja = ["prompti" => "hero-far", "storitve" => "bg-lib", "orodja" => "bg-tools", "tutorials" => "bg-tut", "admin" => "bg-users"];

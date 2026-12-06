@@ -1,4 +1,5 @@
-// Kopiranje in razširjanje kartic s prompti (prompti.php, admin.php)
+// Kopiranje in razširjanje kartic s prompti (prompti.php, admin.php).
+// Brez onclick v HTML (Content-Security-Policy): gumbi imajo data-kopiraj="id besedila".
 function copyText(id, btn) {
     const text = document.getElementById(id).innerText;
     navigator.clipboard.writeText(text);
@@ -11,6 +12,15 @@ function resetBtn(btn) {
     btn.classList.remove("copied");
     btn.innerText = "KOPIRAJ";
 }
+
+document.addEventListener("click", e => {
+    const btn = e.target.closest("[data-kopiraj]");
+    if (btn) copyText(btn.dataset.kopiraj, btn);
+});
+document.addEventListener("mouseover", e => {
+    const btn = e.target.closest("[data-kopiraj].copied");
+    if (btn && !btn.contains(e.relatedTarget)) resetBtn(btn);
+});
 
 document.addEventListener("DOMContentLoaded", function () {
     // "Prikaži vse": gumb pod vsakim promptom, ki je skrajšan na tri vrstice. Klik na naslov naredi isto.

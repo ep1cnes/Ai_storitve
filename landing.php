@@ -110,7 +110,7 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
       </div>
       <div class="svc-grid" data-sc-in data-sc-stagger="90">
         <?php foreach (storitve() as $kljuc => $k): ?>
-          <a class="svc" href="storitve.php#<?= $kljuc ?>">
+          <a class="svc" href="storitve.php#<?= e($kljuc) ?>">
             <h3 class="svc__title"><?= e($k["naslov"]) ?></h3>
             <p class="svc__desc"><?= e($k["opis"]) ?></p>
             <ul class="svc__list">
@@ -213,9 +213,12 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
           <label class="sr" for="slotName">Ime prompta</label>
           <input class="card__title slot__name" id="slotName" name="promptName" maxlength="150" placeholder="Ime tvojega prompta" required autocomplete="off">
           <label class="sr" for="slotText">Prompt</label>
-          <textarea class="card__text slot__text" id="slotText" name="userPrompt" rows="5" placeholder="Napiši prompt, ki ti deluje…" required></textarea>
+          <textarea class="card__text slot__text" id="slotText" name="userPrompt" rows="5" maxlength="10000" placeholder="Napiši prompt, ki ti deluje…" required></textarea>
           <div class="slot__foot">
-            <?php if ($prijavljen): ?>
+            <?php if ($prijavljen && !je_potrjen()): ?>
+              <a class="btn btn--accent" href="potrdi-email.php?naprej=<?= urlencode("index.php#predlagaj") ?>" data-save-draft>Potrdi email in pošlji</a>
+              <span class="slot__note">Za oddajo potrdi email s kodo. Osnutek ostane shranjen.</span>
+            <?php elseif ($prijavljen): ?>
               <button type="submit" class="btn btn--accent">Predlagaj prompt</button>
               <span class="slot__note">Pošlje se v pregled. Ko je odobren, je v knjižnici.</span>
             <?php else: ?>
@@ -280,15 +283,8 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
 
 <?= spodnja_vrstica() ?>
 
-<script>
-  // Reduced motion: a shorter hero hold.
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var hero = document.getElementById('zacetek');
-    hero.setAttribute('data-sc-span', '1.2');
-  }
-</script>
 <script src="<?= v("landing/scrollcraft.js") ?>"></script>
-<script>ScrollCraft.mount(document.body);</script>
+<script src="<?= v("landing/zagon.js") ?>"></script>
 <script src="<?= v("landing/landing.js") ?>"></script>
 </body>
 </html>

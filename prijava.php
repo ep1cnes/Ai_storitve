@@ -15,15 +15,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $email = trim($_POST["email"] ?? "");
     $geslo = $_POST["geslo"] ?? "";
 
-    $uporabnik = poizvedba("SELECT id, ime, geslo, vloga FROM uporabniki WHERE LOWER(email) = LOWER(?)", [$email])->fetch();
+    $uporabnik = poizvedba("SELECT id, ime, geslo, vloga, email_potrjen FROM uporabniki WHERE LOWER(email) = LOWER(?)", [$email])->fetch();
 
     if ($uporabnik && password_verify($geslo, $uporabnik["geslo"])) {
-        session_regenerate_id(true);
-        $_SESSION["uporabnik_id"] = $uporabnik["id"];
-        $_SESSION["ime"] = $uporabnik["ime"];
-        $_SESSION["vloga"] = $uporabnik["vloga"];
-
-        header("Location: " . ($uporabnik["vloga"] === "admin" ? "admin.php" : "prompti.php"));
+        prijavi($uporabnik);
+        if (!$uporabnik["email_potrjen"]) $cilj = "potrdi-email.php";
+        else $cilj = $uporabnik["vloga"] === "admin" ? "admin.php" : "prompti.php";
+        header("Location: " . $cilj, true, 303);
         exit;
     }
     $napaka = "Napačen email ali geslo.";
@@ -45,10 +43,10 @@ include "glava.php";
             <?php if (isset($_GET["registriran"])): ?><div class="alert alert-ok">Registracija uspešna. Zdaj se lahko prijaviš.</div><?php endif; ?>
 
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" value="<?= e($email) ?>" required autofocus>
+            <input type="email" id="email" name="email" maxlength="255" value="<?= e($email) ?>" required autofocus autocomplete="email">
 
             <label for="geslo">Geslo</label>
-            <input type="password" id="geslo" name="geslo" required>
+            <?= polje_geslo("geslo", "current-password") ?>
 
             <button type="submit" class="submit-btn">Prijava</button>
             <p class="form-note">Še nimaš računa? <a href="registracija.php">Registriraj se</a></p>

@@ -24,9 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $napake[] = "Vpiši veljaven email.";
     }
-    if (strlen($geslo) < 8) {
-        $napake[] = "Geslo mora imeti vsaj 8 znakov.";
-    }
+    $napake = array_merge($napake, geslo_napake($geslo));
     if ($geslo !== $geslo2) {
         $napake[] = "Gesli se ne ujemata.";
     }
@@ -40,7 +38,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $hash = password_hash($geslo, PASSWORD_DEFAULT);
             poizvedba("INSERT INTO uporabniki (ime, email, geslo) VALUES (?, ?, ?)", [$ime, $email, $hash]);
 
-            header("Location: prijava.php?registriran=1");
+            // Takoj prijavljen, nato potrditev emaila (koda se pošlje sama)
+            prijavi(poizvedba("SELECT id, ime, vloga, email_potrjen FROM uporabniki WHERE LOWER(email) = LOWER(?)", [$email])->fetch());
+            header("Location: potrdi-email.php", true, 303);
             exit;
         }
     }
@@ -60,16 +60,17 @@ include "glava.php";
             <?php foreach ($napake as $n): ?><div class="alert alert-error"><?= e($n) ?></div><?php endforeach; ?>
 
             <label for="ime">Ime</label>
-            <input type="text" id="ime" name="ime" maxlength="50" value="<?= e($ime) ?>" required autofocus>
+            <input type="text" id="ime" name="ime" maxlength="50" value="<?= e($ime) ?>" required autofocus autocomplete="name">
 
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" value="<?= e($email) ?>" required>
+            <input type="email" id="email" name="email" maxlength="255" value="<?= e($email) ?>" required autocomplete="email">
+            <p class="form-hint">Na ta email ti pošljemo 6-mestno kodo za potrditev.</p>
 
-            <label for="geslo">Geslo (vsaj 8 znakov)</label>
-            <input type="password" id="geslo" name="geslo" minlength="8" required>
+            <label for="geslo">Geslo</label>
+            <?= polje_geslo("geslo", "new-password", true) ?>
 
             <label for="geslo2">Ponovi geslo</label>
-            <input type="password" id="geslo2" name="geslo2" minlength="8" required>
+            <?= polje_geslo("geslo2", "new-password", false, "geslo") ?>
 
             <button type="submit" class="submit-btn">Registracija</button>
             <p class="form-legal">Z registracijo se strinjaš s <a href="pogoji.php">Pogoji uporabe</a> in <a href="zasebnost.php">Politiko zasebnosti</a>.</p>
