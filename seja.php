@@ -69,18 +69,18 @@ function prijavi(array $u) {
 // Za dejanja, ki zahtevajo prijavo IN potrjen email. $naprej: kam po potrditvi.
 function zahtevaj_potrditev($naprej) {
     if (!je_prijavljen()) {
-        header("Location: prijava.php");
+        header("Location: prijava");
         exit;
     }
     if (!je_potrjen()) {
-        header("Location: potrdi-email.php?naprej=" . urlencode($naprej));
+        header("Location: potrdi-email?naprej=" . urlencode($naprej));
         exit;
     }
 }
 
-// Samo poti na tej strani (npr. prompti.php#oddaj), da preusmeritev ne more voditi drugam
+// Samo poti na tej strani (npr. prompti#oddaj ali ./#predlagaj), da preusmeritev ne more voditi drugam
 function varna_pot($pot) {
-    return preg_match('/^[a-z0-9_-]+\.php(\?[A-Za-z0-9_=&%.-]*)?(#[A-Za-z0-9_-]+)?$/', (string)$pot) ? $pot : "";
+    return preg_match('/^(\.\/|[a-z0-9_-]+)(\?[A-Za-z0-9_=&%.-]*)?(#[A-Za-z0-9_-]+)?$/', (string)$pot) ? $pot : "";
 }
 
 // Pravila za geslo: vsaj 8 znakov, ena številka, ena mala in ena velika črka
@@ -138,7 +138,7 @@ function preveri_csrf() {
 
 // Povezava za odjavo z žetonom, da te tuja stran ne more odjaviti
 function odjava_url() {
-    return "odjava.php?t=" . $_SESSION["csrf"];
+    return "odjava?t=" . $_SESSION["csrf"];
 }
 
 function e($besedilo) {

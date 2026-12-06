@@ -1,4 +1,4 @@
-// Kopiranje in razširjanje kartic s prompti (prompti.php, admin.php).
+// Kopiranje in razširjanje kartic s prompti (prompti, admin).
 // Brez onclick v HTML (Content-Security-Policy): gumbi imajo data-kopiraj="id besedila".
 function copyText(id, btn) {
     const text = document.getElementById(id).innerText;
@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 
-// Okno "Predlagaj prompt" na strani Prompti. Odpre se z gumbom ali s povezavo prompti.php#oddaj.
+// Okno "Predlagaj prompt" na strani Prompti. Odpre se z gumbom ali s povezavo prompti#oddaj.
 document.addEventListener("DOMContentLoaded", function () {
     const okno = document.getElementById("oddaj");
     if (!okno || typeof okno.showModal !== "function") return;

@@ -3,10 +3,10 @@ include "seja.php";
 
 // Samo za admina s potrjenim emailom
 if (!je_admin()) {
-    header("Location: prijava.php");
+    header("Location: prijava");
     exit;
 }
-zahtevaj_potrditev("admin.php");
+zahtevaj_potrditev("admin");
 
 $sporocila = [
     "odobri"         => "Prompt je odobren (viden na strani Prompti).",
@@ -68,7 +68,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $nazaj = "narocila";
     }
 
-    header("Location: admin.php?z=" . $nazaj . "&ok=" . urlencode($akcija));
+    header("Location: admin?z=" . $nazaj . "&ok=" . urlencode($akcija));
     exit;
 }
 
@@ -99,7 +99,7 @@ function datum($cas) {
 
 function gumb($id, $akcija, $napis, $razred = "", $potrdi = "") {
     $onsubmit = $potrdi ? ' data-potrdi="' . e($potrdi) . '"' : ""; // vpraša obrazci.js
-    return '<form method="post" action="admin.php"' . $onsubmit . '>'
+    return '<form method="post" action="admin"' . $onsubmit . '>'
          . csrf_polje()
          . '<input type="hidden" name="id" value="' . (int)$id . '">'
          . '<input type="hidden" name="akcija" value="' . e($akcija) . '">'
@@ -124,10 +124,10 @@ include "glava.php";
     </header>
 
     <nav class="admin-tabs" aria-label="Admin">
-        <a href="admin.php?z=narocila"<?= $zavihek === "narocila" ? ' aria-current="page"' : "" ?>>Naročila <span><?= count($narocila) ?></span></a>
-        <a href="admin.php?z=kos"<?= $zavihek === "kos" ? ' aria-current="page"' : "" ?>>Koš <span><?= count($kos) ?></span></a>
-        <a href="admin.php?z=tiketi"<?= $zavihek === "tiketi" ? ' aria-current="page"' : "" ?>>Tiketi <span<?= $odprti_tiketi ? ' class="is-new"' : "" ?>><?= $odprti_tiketi ?> odprtih</span></a>
-        <a href="admin.php?z=prompti"<?= $zavihek === "prompti" ? ' aria-current="page"' : "" ?>>Prompti <span<?= $cakajoci ? ' class="is-new"' : "" ?>><?= count($cakajoci) ?> v pregledu</span></a>
+        <a href="admin?z=narocila"<?= $zavihek === "narocila" ? ' aria-current="page"' : "" ?>>Naročila <span><?= count($narocila) ?></span></a>
+        <a href="admin?z=kos"<?= $zavihek === "kos" ? ' aria-current="page"' : "" ?>>Koš <span><?= count($kos) ?></span></a>
+        <a href="admin?z=tiketi"<?= $zavihek === "tiketi" ? ' aria-current="page"' : "" ?>>Tiketi <span<?= $odprti_tiketi ? ' class="is-new"' : "" ?>><?= $odprti_tiketi ?> odprtih</span></a>
+        <a href="admin?z=prompti"<?= $zavihek === "prompti" ? ' aria-current="page"' : "" ?>>Prompti <span<?= $cakajoci ? ' class="is-new"' : "" ?>><?= count($cakajoci) ?> v pregledu</span></a>
     </nav>
 
     <?php if (isset($_GET["ok"], $sporocila[$_GET["ok"]])): ?>
@@ -145,7 +145,7 @@ include "glava.php";
         <p class="admin-item__meta"><?= e($n["paket"]) ?> · <strong><?= e($n["cena"]) ?></strong><?= $n["mesecno"] ? " (naročnina)" : "" ?> · <?= datum($n["ustvarjeno"]) ?></p>
         <p class="admin-item__meta"><?= e($n["ime"]) ?> · <a href="mailto:<?= e($n["email"]) ?>?subject=<?= rawurlencode("Naročilo #" . $n["id"] . ": " . $n["storitev"]) ?>"><?= e($n["email"]) ?></a></p>
         <p class="admin-item__text"><?= e($n["opis"]) ?></p>
-        <form class="admin-item__form" method="post" action="admin.php">
+        <form class="admin-item__form" method="post" action="admin">
             <?= csrf_polje() ?>
             <input type="hidden" name="id" value="<?= (int)$n["id"] ?>">
             <input type="hidden" name="akcija" value="status">

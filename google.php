@@ -6,7 +6,7 @@ include "google-nastavitve.php";
 
 function google_napaka($sporocilo) {
     $_SESSION["google_napaka"] = $sporocilo;
-    header("Location: prijava.php");
+    header("Location: prijava");
     exit;
 }
 
@@ -14,7 +14,7 @@ if (!google_omogocen()) {
     google_napaka("Prijava z Google še ni nastavljena.");
 }
 if (je_prijavljen()) {
-    header("Location: prompti.php");
+    header("Location: prompti");
     exit;
 }
 
@@ -99,5 +99,5 @@ if (!$uporabnik) {
 
 prijavi($uporabnik);
 
-header("Location: " . ($uporabnik["vloga"] === "admin" ? "admin.php" : "prompti.php"));
+header("Location: " . ($uporabnik["vloga"] === "admin" ? "admin" : "prompti"));
 exit;

@@ -15,25 +15,25 @@ function zgornja_vrstica() {
         <button class="burger" type="button" aria-expanded="false" aria-controls="meni" aria-label="Odpri meni">
             <span class="burger__lines" aria-hidden="true"></span>
         </button>
-        <a class="bar__mark" href="index.php">AI Storitve</a>
+        <a class="bar__mark" href="./">AI Storitve</a>
     </div>
 
     <nav class="tabs" aria-label="Glavne strani">
-        <a class="tabs__tab" href="storitve.php"<?= $tr("storitve.php") ?>>Storitve</a>
-        <a class="tabs__tab" href="prompti.php"<?= $tr("prompti.php") ?>>Prompti</a>
-        <a class="tabs__tab" href="orodja.php"<?= $tr("orodja.php") ?>>Orodja</a>
-        <a class="tabs__tab" href="tutorials.php"<?= $tr("tutorials.php") ?>>Tutoriali</a>
+        <a class="tabs__tab" href="storitve"<?= $tr("storitve.php") ?>>Storitve</a>
+        <a class="tabs__tab" href="prompti"<?= $tr("prompti.php") ?>>Prompti</a>
+        <a class="tabs__tab" href="orodja"<?= $tr("orodja.php") ?>>Orodja</a>
+        <a class="tabs__tab" href="tutorials"<?= $tr("tutorials.php") ?>>Tutoriali</a>
     </nav>
 
     <div class="bar__end">
     <?php if (je_prijavljen()): ?>
         <span class="bar__user"><?= e($_SESSION["ime"]) ?><?= je_admin() ? ' <span class="badge">ADMIN</span>' : "" ?></span>
-        <?php if (!je_potrjen()): ?><a class="bar__link bar__link--potrdi" href="potrdi-email.php"<?= $tr("potrdi-email.php") ?>>Potrdi email</a><?php endif; ?>
-        <?php if (je_admin()): ?><a class="bar__link" href="admin.php"<?= $tr("admin.php") ?>>Admin meni</a><?php endif; ?>
+        <?php if (!je_potrjen()): ?><a class="bar__link bar__link--potrdi" href="potrdi-email"<?= $tr("potrdi-email.php") ?>>Potrdi email</a><?php endif; ?>
+        <?php if (je_admin()): ?><a class="bar__link" href="admin"<?= $tr("admin.php") ?>>Admin meni</a><?php endif; ?>
         <a class="bar__link" href="<?= e(odjava_url()) ?>">Odjava</a>
     <?php else: ?>
-        <a class="bar__link" href="prijava.php"<?= $tr("prijava.php") ?>>Prijava</a>
-        <a class="bar__link" href="registracija.php"<?= $tr("registracija.php") ?>>Registracija</a>
+        <a class="bar__link" href="prijava"<?= $tr("prijava.php") ?>>Prijava</a>
+        <a class="bar__link" href="registracija"<?= $tr("registracija.php") ?>>Registracija</a>
     <?php endif; ?>
     </div>
 
@@ -43,24 +43,24 @@ function zgornja_vrstica() {
                 <summary class="meni__link">Storitve</summary>
                 <ul class="meni__pod">
                     <?php foreach ($kategorije as $kljuc => $k): ?>
-                        <li><a href="storitve.php#<?= e($kljuc) ?>"><span><?= e($k["naslov"]) ?></span><small>od <?= e(kategorija_od($k)) ?></small></a></li>
+                        <li><a href="storitve#<?= e($kljuc) ?>"><span><?= e($k["naslov"]) ?></span><small>od <?= e(kategorija_od($k)) ?></small></a></li>
                     <?php endforeach; ?>
-                    <li><a href="storitve.php"><span>Vse storitve in cene</span></a></li>
+                    <li><a href="storitve"><span>Vse storitve in cene</span></a></li>
                 </ul>
             </details>
-            <a class="meni__link" href="prompti.php"<?= $tr("prompti.php") ?>>Prompti</a>
-            <a class="meni__link" href="orodja.php"<?= $tr("orodja.php") ?>>Orodja</a>
-            <a class="meni__link" href="tutorials.php"<?= $tr("tutorials.php") ?>>Tutoriali</a>
-            <a class="meni__link" href="prompti.php#oddaj">Predlagaj prompt</a>
-            <a class="meni__link" href="podpora.php"<?= $tr("podpora.php") ?>>Podpora</a>
+            <a class="meni__link" href="prompti"<?= $tr("prompti.php") ?>>Prompti</a>
+            <a class="meni__link" href="orodja"<?= $tr("orodja.php") ?>>Orodja</a>
+            <a class="meni__link" href="tutorials"<?= $tr("tutorials.php") ?>>Tutoriali</a>
+            <a class="meni__link" href="prompti#oddaj">Predlagaj prompt</a>
+            <a class="meni__link" href="podpora"<?= $tr("podpora.php") ?>>Podpora</a>
             <div class="meni__racun">
             <?php if (je_prijavljen()): ?>
-                <?php if (!je_potrjen()): ?><a class="meni__link meni__link--potrdi" href="potrdi-email.php">Potrdi email</a><?php endif; ?>
-                <?php if (je_admin()): ?><a class="meni__link" href="admin.php"<?= $tr("admin.php") ?>>Admin meni</a><?php endif; ?>
+                <?php if (!je_potrjen()): ?><a class="meni__link meni__link--potrdi" href="potrdi-email">Potrdi email</a><?php endif; ?>
+                <?php if (je_admin()): ?><a class="meni__link" href="admin"<?= $tr("admin.php") ?>>Admin meni</a><?php endif; ?>
                 <a class="meni__link" href="<?= e(odjava_url()) ?>">Odjava</a>
             <?php else: ?>
-                <a class="meni__link" href="prijava.php"<?= $tr("prijava.php") ?>>Prijava</a>
-                <a class="meni__link" href="registracija.php"<?= $tr("registracija.php") ?>>Registracija</a>
+                <a class="meni__link" href="prijava"<?= $tr("prijava.php") ?>>Prijava</a>
+                <a class="meni__link" href="registracija"<?= $tr("registracija.php") ?>>Registracija</a>
             <?php endif; ?>
             </div>
         </nav>
@@ -77,42 +77,42 @@ function spodnja_vrstica() {
 <footer class="site-foot">
     <div class="site-foot__in">
         <div class="site-foot__brand">
-            <a class="site-foot__mark" href="index.php">AI Storitve</a>
+            <a class="site-foot__mark" href="./">AI Storitve</a>
             <p>Slike, videi in avtomatizacija z AI ter preizkušeni prompti, orodja in tutoriali. V slovenščini.</p>
-            <a class="site-foot__cta" href="storitve.php">Poglej storitve</a>
+            <a class="site-foot__cta" href="storitve">Poglej storitve</a>
         </div>
 
         <nav class="site-foot__col" aria-label="Storitve">
             <h2>Storitve</h2>
             <ul>
                 <?php foreach ($kategorije as $kljuc => $k): ?>
-                    <li><a href="storitve.php#<?= e($kljuc) ?>"><?= e($k["naslov"]) ?></a></li>
+                    <li><a href="storitve#<?= e($kljuc) ?>"><?= e($k["naslov"]) ?></a></li>
                 <?php endforeach; ?>
-                <li><a href="storitve.php">Vse storitve in cene</a></li>
+                <li><a href="storitve">Vse storitve in cene</a></li>
             </ul>
         </nav>
 
         <nav class="site-foot__col" aria-label="Raziskuj">
             <h2>Raziskuj</h2>
             <ul>
-                <li><a href="prompti.php">Prompti</a></li>
-                <li><a href="prompti.php#oddaj">Predlagaj prompt</a></li>
-                <li><a href="orodja.php">Orodja</a></li>
-                <li><a href="tutorials.php">Tutoriali</a></li>
+                <li><a href="prompti">Prompti</a></li>
+                <li><a href="prompti#oddaj">Predlagaj prompt</a></li>
+                <li><a href="orodja">Orodja</a></li>
+                <li><a href="tutorials">Tutoriali</a></li>
             </ul>
         </nav>
 
         <nav class="site-foot__col" aria-label="Pomoč">
             <h2>Pomoč</h2>
             <ul>
-                <li><a href="podpora.php">Podpora</a></li>
+                <li><a href="podpora">Podpora</a></li>
                 <li><a href="mailto:info@aistoritve.eu">info@aistoritve.eu</a></li>
                 <?php if (je_prijavljen()): ?>
-                    <?php if (je_admin()): ?><li><a href="admin.php">Admin meni</a></li><?php endif; ?>
+                    <?php if (je_admin()): ?><li><a href="admin">Admin meni</a></li><?php endif; ?>
                     <li><a href="<?= e(odjava_url()) ?>">Odjava</a></li>
                 <?php else: ?>
-                    <li><a href="prijava.php">Prijava</a></li>
-                    <li><a href="registracija.php">Registracija</a></li>
+                    <li><a href="prijava">Prijava</a></li>
+                    <li><a href="registracija">Registracija</a></li>
                 <?php endif; ?>
             </ul>
         </nav>
@@ -130,8 +130,8 @@ function spodnja_vrstica() {
     <div class="site-foot__bottom">
         <p>© <?= date("Y") ?> AI Storitve</p>
         <nav aria-label="Pravno">
-            <a href="zasebnost.php">Politika zasebnosti</a>
-            <a href="pogoji.php">Pogoji uporabe</a>
+            <a href="zasebnost">Politika zasebnosti</a>
+            <a href="pogoji">Pogoji uporabe</a>
         </nav>
     </div>
 </footer>

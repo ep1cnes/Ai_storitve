@@ -5,7 +5,7 @@ include "seja.php";
 // Oddaja zahteva prijavo in potrjen email.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     preveri_csrf();
-    zahtevaj_potrditev("prompti.php#oddaj");
+    zahtevaj_potrditev("prompti#oddaj");
     $naslov   = trim((string)($_POST["promptName"] ?? ""));
     $besedilo = trim((string)($_POST["userPrompt"] ?? ""));
 
@@ -15,7 +15,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     // Preusmeritev, da osvežitev strani ne odda prompta še enkrat
-    header("Location: prompti.php?poslano=1");
+    header("Location: prompti?poslano=1");
     exit;
 }
 
@@ -49,7 +49,7 @@ include "glava.php";
     </header>
 
     <div class="prompt-tools">
-        <form class="search-bar" method="get" action="prompti.php" role="search">
+        <form class="search-bar" method="get" action="prompti" role="search">
             <input type="search" name="q" value="<?= e($iskanje) ?>" placeholder="Išči prompte (npr. lego, upscale, minecraft)" aria-label="Išči prompte">
             <button type="submit" class="submit-btn">IŠČI</button>
         </form>
@@ -58,7 +58,7 @@ include "glava.php";
 
     <p class="result-count">
         <?php if ($iskanje !== ""): ?>
-            Rezultati za »<?= e($iskanje) ?>«: <?= $stevilo ?> &nbsp;·&nbsp; <a href="prompti.php">Počisti iskanje</a>
+            Rezultati za »<?= e($iskanje) ?>«: <?= $stevilo ?> &nbsp;·&nbsp; <a href="prompti">Počisti iskanje</a>
         <?php else: ?>
             Vseh promptov: <?= $stevilo ?>
         <?php endif; ?>
@@ -80,17 +80,17 @@ include "glava.php";
 </div>
 </main>
 
-<!-- Okno za oddajo prompta: odpre ga gumb "Predlagaj prompt" ali povezava prompti.php#oddaj -->
+<!-- Okno za oddajo prompta: odpre ga gumb "Predlagaj prompt" ali povezava prompti#oddaj -->
 <dialog class="oddaja" id="oddaj" aria-labelledby="oddaja-naslov">
     <button type="button" class="oddaja__zapri" data-zapri-oddajo aria-label="Zapri">&times;</button>
 <?php if (je_prijavljen() && !je_potrjen()): ?>
     <div class="prompt-form oddaja__form">
         <h2 class="form-title" id="oddaja-naslov">Predlagaj prompt</h2>
         <p class="form-note">Za oddajo prompta najprej potrdi svoj email. Pošljemo ti 6-mestno kodo.</p>
-        <a class="submit-btn" href="potrdi-email.php?naprej=<?= urlencode("prompti.php#oddaj") ?>">Potrdi email</a>
+        <a class="submit-btn" href="potrdi-email?naprej=<?= urlencode("prompti#oddaj") ?>">Potrdi email</a>
     </div>
 <?php elseif (je_prijavljen()): ?>
-    <form class="prompt-form oddaja__form" id="promptForm" method="post" action="prompti.php">
+    <form class="prompt-form oddaja__form" id="promptForm" method="post" action="prompti">
         <h2 class="form-title" id="oddaja-naslov">Predlagaj prompt</h2>
         <p class="form-note">Pregledamo ga in ga dodamo med prompte.</p>
         <?= csrf_polje() ?>
@@ -106,7 +106,7 @@ include "glava.php";
 <?php else: ?>
     <div class="prompt-form oddaja__form">
         <h2 class="form-title" id="oddaja-naslov">Predlagaj prompt</h2>
-        <p class="form-note">Za oddajo prompta se moraš <a href="prijava.php">prijaviti</a> ali <a href="registracija.php">registrirati</a>.</p>
+        <p class="form-note">Za oddajo prompta se moraš <a href="prijava">prijaviti</a> ali <a href="registracija">registrirati</a>.</p>
     </div>
 <?php endif; ?>
 </dialog>

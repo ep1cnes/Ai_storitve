@@ -43,7 +43,7 @@ $kategorije = storitve();
                         <span class="tier__qty"><?= e($p["kolicina"]) ?></span>
                         <span class="tier__price"><?= e($p["cena"]) ?></span>
                         <span class="tier__unit"><?= $p["enota"] !== "" ? e($p["enota"]) : "&nbsp;" ?></span>
-                        <a class="tier__cta" href="narocilo.php?paket=<?= (int)$p["id"] ?>">Naroči</a>
+                        <a class="tier__cta" href="narocilo?paket=<?= (int)$p["id"] ?>">Naroči</a>
                     </li>
                     <?php endforeach; ?>
                 </ul>

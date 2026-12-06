@@ -7,5 +7,5 @@ if (hash_equals($_SESSION["csrf"], (string)($_GET["t"] ?? ""))) {
     setcookie(session_name(), "", ["expires" => time() - 3600, "path" => $p["path"], "secure" => $p["secure"], "httponly" => true, "samesite" => "Lax"]);
     session_destroy();
 }
-header("Location: index.php");
+header("Location: ./");
 exit;

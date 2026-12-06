@@ -20,7 +20,7 @@ if (isset($_GET["uspeh"])) {
 
 $paket = $stanje === "obrazec" ? najdi_paket($_GET["paket"] ?? $_POST["paket"] ?? 0) : null;
 if ($stanje === "obrazec" && !$paket) {
-    header("Location: storitve.php");
+    header("Location: storitve");
     exit;
 }
 
@@ -61,7 +61,7 @@ if ($stanje === "obrazec" && $_SERVER["REQUEST_METHOD"] === "POST") {
             $nar["status"] = "povprasevanje";
         }
         obvesti_o_narocilu($nar);
-        header("Location: narocilo.php?povprasevanje=1", true, 303);
+        header("Location: narocilo?povprasevanje=1", true, 303);
         exit;
     }
 }
@@ -74,7 +74,7 @@ include "glava.php";
 <div class="container container--form">
 
 <?php if ($stanje === "obrazec"): ?>
-    <form class="prompt-form order-form" method="post" action="narocilo.php">
+    <form class="prompt-form order-form" method="post" action="narocilo">
         <h1 class="form-title">Naročilo</h1>
         <div class="order-sum">
             <div>
@@ -111,7 +111,7 @@ include "glava.php";
             <button type="submit" class="submit-btn">Pošlji povpraševanje</button>
             <p class="form-note"><?= $paket["cena_centi"] === null ? "Cena je odvisna od obsega. Pošljemo ti ponudbo po emailu." : "Odgovorimo ti po emailu s podatki za plačilo." ?></p>
         <?php endif; ?>
-        <p class="form-legal">Z naročilom se strinjaš s <a href="pogoji.php">Pogoji uporabe</a> in <a href="zasebnost.php">Politiko zasebnosti</a>.</p>
+        <p class="form-legal">Z naročilom se strinjaš s <a href="pogoji">Pogoji uporabe</a> in <a href="zasebnost">Politiko zasebnosti</a>.</p>
     </form>
 
 <?php else: ?>
@@ -129,7 +129,7 @@ include "glava.php";
         <h1 class="form-title">Plačilo je preklicano.</h1>
         <p class="form-note">Nič ni bilo zaračunano. Paket lahko izbereš znova.</p>
     <?php endif; ?>
-        <p class="form-note"><a href="storitve.php">Nazaj na storitve</a></p>
+        <p class="form-note"><a href="storitve">Nazaj na storitve</a></p>
     </div>
 <?php endif; ?>
 

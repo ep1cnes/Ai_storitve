@@ -45,7 +45,7 @@ function obvesti_admina($zadeva, array $vrstice, $odgovor_na = "") {
     $html = '<div style="font-family:system-ui,sans-serif;font-size:15px;color:#111">'
           . '<h2 style="margin:0 0 12px">' . e($zadeva) . '</h2>'
           . '<table style="border-collapse:collapse">' . $tabela . '</table>'
-          . '<p style="margin-top:20px"><a href="' . e(osnovni_url() . "/admin.php") . '">Odpri admin meni</a></p></div>';
+          . '<p style="margin-top:20px"><a href="' . e(osnovni_url() . "/admin") . '">Odpri admin meni</a></p></div>';
     return poslji_email($n["obvestila_email"] ?? "", $zadeva, $html, $odgovor_na);
 }
 

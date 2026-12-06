@@ -3,7 +3,7 @@ include "seja.php";
 include "google-nastavitve.php";
 
 if (je_prijavljen()) {
-    header("Location: prompti.php");
+    header("Location: prompti");
     exit;
 }
 
@@ -19,8 +19,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if ($uporabnik && password_verify($geslo, $uporabnik["geslo"])) {
         prijavi($uporabnik);
-        if (!$uporabnik["email_potrjen"]) $cilj = "potrdi-email.php";
-        else $cilj = $uporabnik["vloga"] === "admin" ? "admin.php" : "prompti.php";
+        if (!$uporabnik["email_potrjen"]) $cilj = "potrdi-email";
+        else $cilj = $uporabnik["vloga"] === "admin" ? "admin" : "prompti";
         header("Location: " . $cilj, true, 303);
         exit;
     }
@@ -33,7 +33,7 @@ include "glava.php";
 
 <main class="main-content">
     <div class="container narrow">
-        <form class="prompt-form" method="post" action="prijava.php">
+        <form class="prompt-form" method="post" action="prijava">
             <h1 class="form-title">Prijava</h1>
             <?= csrf_polje() ?>
             <?= google_gumb("Prijava z Google") ?>
@@ -49,7 +49,7 @@ include "glava.php";
             <?= polje_geslo("geslo", "current-password") ?>
 
             <button type="submit" class="submit-btn">Prijava</button>
-            <p class="form-note">Še nimaš računa? <a href="registracija.php">Registriraj se</a></p>
+            <p class="form-note">Še nimaš računa? <a href="registracija">Registriraj se</a></p>
         </form>
     </div>
 </main>

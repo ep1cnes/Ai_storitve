@@ -1,7 +1,7 @@
 <?php
 // Storitve in cene iz baze (tabele storitve_kategorije, storitve, storitve_paketi).
 // Urejaš jih v phpMyAdmin; začetni podatki so v storitve.sql. Na Neon: php sinhroniziraj.php storitve-v-neon
-// Uporabljajo jih meni, začetna stran in storitve.php.
+// Uporabljajo jih meni, začetna stran in storitve.
 
 function storitve() {
     static $kategorije = null;

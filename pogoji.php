@@ -42,7 +42,7 @@ include "glava.php";
             <p>Pogoje lahko spremenimo. Nova različica velja od datuma, navedenega zgoraj. Za te pogoje velja pravo Republike Slovenije.</p>
 
             <h2>Kontakt</h2>
-            <p>Vprašanja pošlji na <a href="mailto:info@aistoritve.eu">info@aistoritve.eu</a>. Kako ravnamo s tvojimi podatki, piše v <a href="zasebnost.php">Politiki zasebnosti</a>.</p>
+            <p>Vprašanja pošlji na <a href="mailto:info@aistoritve.eu">info@aistoritve.eu</a>. Kako ravnamo s tvojimi podatki, piše v <a href="zasebnost">Politiki zasebnosti</a>.</p>
         </article>
     </div>
 </main>

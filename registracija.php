@@ -3,7 +3,7 @@ include "seja.php";
 include "google-nastavitve.php";
 
 if (je_prijavljen()) {
-    header("Location: prompti.php");
+    header("Location: prompti");
     exit;
 }
 
@@ -40,7 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             // Takoj prijavljen, nato potrditev emaila (koda se pošlje sama)
             prijavi(poizvedba("SELECT id, ime, vloga, email_potrjen FROM uporabniki WHERE LOWER(email) = LOWER(?)", [$email])->fetch());
-            header("Location: potrdi-email.php", true, 303);
+            header("Location: potrdi-email", true, 303);
             exit;
         }
     }
@@ -52,7 +52,7 @@ include "glava.php";
 
 <main class="main-content">
     <div class="container narrow">
-        <form class="prompt-form" method="post" action="registracija.php">
+        <form class="prompt-form" method="post" action="registracija">
             <h1 class="form-title">Registracija</h1>
             <?= csrf_polje() ?>
             <?= google_gumb("Registracija z Google") ?>
@@ -73,8 +73,8 @@ include "glava.php";
             <?= polje_geslo("geslo2", "new-password", false, "geslo") ?>
 
             <button type="submit" class="submit-btn">Registracija</button>
-            <p class="form-legal">Z registracijo se strinjaš s <a href="pogoji.php">Pogoji uporabe</a> in <a href="zasebnost.php">Politiko zasebnosti</a>.</p>
-            <p class="form-note">Že imaš račun? <a href="prijava.php">Prijavi se</a></p>
+            <p class="form-legal">Z registracijo se strinjaš s <a href="pogoji">Pogoji uporabe</a> in <a href="zasebnost">Politiko zasebnosti</a>.</p>
+            <p class="form-note">Že imaš račun? <a href="prijava">Prijavi se</a></p>
         </form>
     </div>
 </main>

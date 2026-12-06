@@ -82,8 +82,8 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
         <h1 class="hero__title">Slike in videi z AI. Pripravljeni za objavo.</h1>
         <p class="hero__sub">Urejamo in ustvarjamo slike, fotografije izdelkov, oglase in kratke videe ter avtomatiziramo e-novice in objave. Cene so znane vnaprej.</p>
         <div class="hero__actions">
-          <a class="btn btn--accent" href="storitve.php">Poglej storitve</a>
-          <a class="btn btn--ghost" href="prompti.php">Brezplačni prompti</a>
+          <a class="btn btn--accent" href="storitve">Poglej storitve</a>
+          <a class="btn btn--ghost" href="prompti">Brezplačni prompti</a>
         </div>
       </div>
 
@@ -110,7 +110,7 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
       </div>
       <div class="svc-grid" data-sc-in data-sc-stagger="90">
         <?php foreach (storitve() as $kljuc => $k): ?>
-          <a class="svc" href="storitve.php#<?= e($kljuc) ?>">
+          <a class="svc" href="storitve#<?= e($kljuc) ?>">
             <h3 class="svc__title"><?= e($k["naslov"]) ?></h3>
             <p class="svc__desc"><?= e($k["opis"]) ?></p>
             <ul class="svc__list">
@@ -133,7 +133,7 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
       <div class="orbit-sec__copy" data-sc-in>
         <h2 class="h2">Orodja, ki jih uporabljamo vsak dan.</h2>
         <p class="body">Osem orodij za besedilo, slike in video. Za vsako veš, čemu je namenjeno.</p>
-        <a class="more" href="orodja.php">Vsa orodja</a>
+        <a class="more" href="orodja">Vsa orodja</a>
       </div>
       <div class="orbit" data-orbit>
         <div class="orbit__ring" aria-hidden="true"></div>
@@ -161,7 +161,7 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
       <div class="tut__head" data-sc-in>
         <h2 class="h2">Kratko, praktično, brez nastavljanja.</h2>
         <p class="body">Posnetki naših članov. En trik na posnetek, da ga lahko preizkusiš takoj.</p>
-        <a class="more" href="tutorials.php">Vsi tutoriali</a>
+        <a class="more" href="tutorials">Vsi tutoriali</a>
       </div>
       <div class="tut__list" data-sc-reveal="left" data-sc-reveal-at="0.12 0.42">
         <a class="tut__row" href="https://www.loom.com/share/788fb7984018464cbac70e3babeb598a" target="_blank" rel="noopener">
@@ -188,7 +188,7 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
         <div class="lib__intro" data-sc-in>
           <h2 class="h2">Knjižnica promptov</h2>
           <p class="body">Vsak prompt je pregledan, preden pride sem. Kopiraj ga, prilepi in poglej, kaj naredi.</p>
-          <a class="more" href="prompti.php">Vseh <?= $st_vseh ?> promptov</a>
+          <a class="more" href="prompti">Vseh <?= $st_vseh ?> promptov</a>
         </div>
         <div class="lib__invite" data-sc-in>
           <h2 class="h2">Na polici je še eno mesto.</h2>
@@ -207,7 +207,7 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
           </article>
         <?php endforeach; ?>
 
-        <form class="card slot" id="predlagaj" data-slot method="post" action="prompti.php" style="--i: <?= count($prompti) ?>">
+        <form class="card slot" id="predlagaj" data-slot method="post" action="prompti" style="--i: <?= count($prompti) ?>">
           <?= csrf_polje() ?>
           <p class="slot__status"><span class="slot__dot" aria-hidden="true"></span>Tvoje mesto · čaka na pregled</p>
           <label class="sr" for="slotName">Ime prompta</label>
@@ -216,13 +216,13 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
           <textarea class="card__text slot__text" id="slotText" name="userPrompt" rows="5" maxlength="10000" placeholder="Napiši prompt, ki ti deluje…" required></textarea>
           <div class="slot__foot">
             <?php if ($prijavljen && !je_potrjen()): ?>
-              <a class="btn btn--accent" href="potrdi-email.php?naprej=<?= urlencode("index.php#predlagaj") ?>" data-save-draft>Potrdi email in pošlji</a>
+              <a class="btn btn--accent" href="potrdi-email?naprej=<?= urlencode("./#predlagaj") ?>" data-save-draft>Potrdi email in pošlji</a>
               <span class="slot__note">Za oddajo potrdi email s kodo. Osnutek ostane shranjen.</span>
             <?php elseif ($prijavljen): ?>
               <button type="submit" class="btn btn--accent">Predlagaj prompt</button>
               <span class="slot__note">Pošlje se v pregled. Ko je odobren, je v knjižnici.</span>
             <?php else: ?>
-              <a class="btn btn--accent" href="prijava.php" data-save-draft>Prijavi se in pošlji</a>
+              <a class="btn btn--accent" href="prijava" data-save-draft>Prijavi se in pošlji</a>
               <span class="slot__note">Osnutek ostane shranjen, ko se vrneš po prijavi.</span>
             <?php endif; ?>
           </div>
@@ -264,15 +264,15 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
       <div class="sc-wrap close">
         <h2 class="close__title">Kam naprej?</h2>
         <ul class="board">
-          <li style="--k:0"><a class="board__row" href="storitve.php"><span class="board__name">Storitve</span><span class="board__what">Slike, videi in avtomatizacija z AI, s cenami</span></a></li>
-          <li style="--k:1"><a class="board__row" href="prompti.php"><span class="board__name">Prompti</span><span class="board__what">Vsi prompti z iskanjem in oddaja svojega</span></a></li>
-          <li style="--k:2"><a class="board__row" href="orodja.php"><span class="board__name">Orodja</span><span class="board__what">Osem orodij za besedilo, slike in video</span></a></li>
-          <li style="--k:3"><a class="board__row" href="tutorials.php"><span class="board__name">Tutoriali</span><span class="board__what">Kratki posnetki naših članov</span></a></li>
+          <li style="--k:0"><a class="board__row" href="storitve"><span class="board__name">Storitve</span><span class="board__what">Slike, videi in avtomatizacija z AI, s cenami</span></a></li>
+          <li style="--k:1"><a class="board__row" href="prompti"><span class="board__name">Prompti</span><span class="board__what">Vsi prompti z iskanjem in oddaja svojega</span></a></li>
+          <li style="--k:2"><a class="board__row" href="orodja"><span class="board__name">Orodja</span><span class="board__what">Osem orodij za besedilo, slike in video</span></a></li>
+          <li style="--k:3"><a class="board__row" href="tutorials"><span class="board__name">Tutoriali</span><span class="board__what">Kratki posnetki naših članov</span></a></li>
         </ul>
         <div class="close__act">
-          <a class="btn btn--accent" href="storitve.php">Poglej storitve</a>
-          <a class="bar__link" href="prompti.php#oddaj">Predlagaj prompt</a>
-          <?php if (!$prijavljen): ?><a class="bar__link" href="registracija.php">Registracija</a><?php endif; ?>
+          <a class="btn btn--accent" href="storitve">Poglej storitve</a>
+          <a class="bar__link" href="prompti#oddaj">Predlagaj prompt</a>
+          <?php if (!$prijavljen): ?><a class="bar__link" href="registracija">Registracija</a><?php endif; ?>
           <a class="bar__link" href="#zacetek">Na začetek</a>
         </div>
       </div>

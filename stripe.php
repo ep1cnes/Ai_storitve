@@ -51,8 +51,8 @@ function stripe_placilo(array $nar) {
         "client_reference_id" => (string)$nar["id"],
         "metadata"            => ["narocilo_id" => (string)$nar["id"]],
         "locale"              => "auto",
-        "success_url"         => $osnova . "/narocilo.php?uspeh=" . (int)$nar["id"] . "&seja={CHECKOUT_SESSION_ID}",
-        "cancel_url"          => $osnova . "/narocilo.php?preklic=" . (int)$nar["id"],
+        "success_url"         => $osnova . "/narocilo?uspeh=" . (int)$nar["id"] . "&seja={CHECKOUT_SESSION_ID}",
+        "cancel_url"          => $osnova . "/narocilo?preklic=" . (int)$nar["id"],
     ]);
     if (!$seja || empty($seja["url"])) return null;
 

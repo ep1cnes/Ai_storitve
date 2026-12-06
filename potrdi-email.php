@@ -11,7 +11,7 @@ const KODA_POSKUSOV = 5;
 const KODA_PONOVNO  = 60; // sekund med dvema kodama
 
 if (!je_prijavljen()) {
-    header("Location: prijava.php");
+    header("Location: prijava");
     exit;
 }
 
@@ -19,7 +19,7 @@ if (!je_prijavljen()) {
 if (isset($_GET["naprej"]) && varna_pot($_GET["naprej"]) !== "") {
     $_SESSION["naprej"] = $_GET["naprej"];
 }
-$naprej = varna_pot($_SESSION["naprej"] ?? "") ?: (je_admin() ? "admin.php" : "prompti.php");
+$naprej = varna_pot($_SESSION["naprej"] ?? "") ?: (je_admin() ? "admin" : "prompti");
 
 function uporabnik_za_potrditev() {
     return poizvedba("SELECT id, ime, email, email_potrjen, koda_hash, koda_velja, koda_poskusi, koda_poslana
@@ -53,7 +53,7 @@ function poslji_kodo(array $u) {
 $u = uporabnik_za_potrditev();
 if (!$u) { // račun ne obstaja več
     $_SESSION = [];
-    header("Location: prijava.php");
+    header("Location: prijava");
     exit;
 }
 if ($u["email_potrjen"]) $_SESSION["potrjen"] = true;
@@ -75,7 +75,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && !$u["email_potrjen"]) {
         } elseif (strlen($koda) === 6 && password_verify($koda, $u["koda_hash"])) {
             poizvedba("UPDATE uporabniki SET email_potrjen = 1, koda_hash = NULL, koda_velja = NULL, koda_poskusi = 0 WHERE id = ?", [(int)$u["id"]]);
             $_SESSION["potrjen"] = true;
-            header("Location: potrdi-email.php", true, 303);
+            header("Location: potrdi-email", true, 303);
             exit;
         } else {
             poizvedba("UPDATE uporabniki SET koda_poskusi = koda_poskusi + 1 WHERE id = ?", [(int)$u["id"]]);
@@ -104,7 +104,7 @@ include "glava.php";
     </div>
     <?php unset($_SESSION["naprej"]); ?>
 <?php else: ?>
-    <form class="prompt-form" method="post" action="potrdi-email.php">
+    <form class="prompt-form" method="post" action="potrdi-email">
         <h1 class="form-title">Potrdi svoj email</h1>
         <p class="form-note form-note--top">Na <strong><?= e($u["email"]) ?></strong> smo poslali 6-mestno kodo. Vpiši jo spodaj. Koda velja <?= KODA_MINUT ?> minut.</p>
 
@@ -119,12 +119,12 @@ include "glava.php";
         <button type="submit" class="submit-btn">Potrdi</button>
     </form>
 
-    <form class="koda-ponovno" method="post" action="potrdi-email.php">
+    <form class="koda-ponovno" method="post" action="potrdi-email">
         <?= csrf_polje() ?>
         <input type="hidden" name="akcija" value="poslji">
         <p class="form-note">Ni emaila? Preveri vsiljeno pošto ali
             <button type="submit" class="link-btn">pošlji novo kodo</button>.</p>
-        <p class="form-note">Strani lahko pregleduješ tudi brez potrditve. <a href="index.php">Potrdim kasneje</a></p>
+        <p class="form-note">Strani lahko pregleduješ tudi brez potrditve. <a href="./">Potrdim kasneje</a></p>
     </form>
 <?php endif; ?>
 </div>

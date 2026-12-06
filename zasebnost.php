@@ -50,7 +50,7 @@ include "glava.php";
             <h2>Spremembe</h2>
             <p>Če to politiko spremenimo, na tej strani posodobimo datum veljavnosti. O večjih spremembah registrirane uporabnike obvestimo po emailu.</p>
 
-            <p class="prose__meta">Glej tudi <a href="pogoji.php">Pogoje uporabe</a>.</p>
+            <p class="prose__meta">Glej tudi <a href="pogoji">Pogoje uporabe</a>.</p>
         </article>
     </div>
 </main>

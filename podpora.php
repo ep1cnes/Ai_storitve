@@ -32,7 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             "Email"     => $email,
             "Sporočilo" => $sporocilo,
         ], $email);
-        header("Location: podpora.php?poslano=" . $id, true, 303);
+        header("Location: podpora?poslano=" . $id, true, 303);
         exit;
     }
 }
@@ -48,10 +48,10 @@ include "glava.php";
     <div class="prompt-form order-done">
         <h1 class="form-title">Tiket #<?= $poslano ?> je oddan.</h1>
         <p class="form-note">Odgovorimo ti po emailu. Če želiš kaj dodati, odgovori na naš email.</p>
-        <p class="form-note"><a href="index.php">Nazaj na začetno stran</a></p>
+        <p class="form-note"><a href="./">Nazaj na začetno stran</a></p>
     </div>
 <?php else: ?>
-    <form class="prompt-form" method="post" action="podpora.php">
+    <form class="prompt-form" method="post" action="podpora">
         <h1 class="form-title">Podpora</h1>
         <p class="form-note form-note--top">Imaš vprašanje o naročilu, težavo s prijavo ali kaj drugega? Oddaj tiket in odgovorimo ti po emailu.</p>
 
