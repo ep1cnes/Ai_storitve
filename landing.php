@@ -271,19 +271,13 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
           <?php if (!$prijavljen): ?><a class="bar__link" href="registracija.php">Registracija</a><?php endif; ?>
           <a class="bar__link" href="#zacetek">Na začetek</a>
         </div>
-        <footer class="foot">
-          <span>AI Storitve</span>
-          <a href="zasebnost.php">Zasebnost</a>
-          <a href="pogoji.php">Pogoji uporabe</a>
-          <a href="podpora.php">Podpora</a>
-          <?php if ($prijavljen): ?><a href="odjava.php">Odjava</a><?php endif; ?>
-          <?php if (je_admin()): ?><a href="admin.php">Admin meni</a><?php endif; ?>
-        </footer>
       </div>
     </div>
   </section>
 
 </main>
+
+<?= spodnja_vrstica() ?>
 
 <script>
   // Reduced motion: a shorter hero hold.

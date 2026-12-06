@@ -83,3 +83,50 @@ summary.meni__link::after {
     .tabs__tab { padding-inline: 0.7rem; }
     .meni { left: 0.75rem; right: 0.75rem; width: auto; top: 3.5rem; }
 }
+
+/* ------------------------------------------------- noga v stolpcih */
+.site-foot {
+    --f-ink: #f4eeeb; --f-soft: #b3a6a8; --f-accent: #eeb0a2;
+    --f-hair: color-mix(in oklab, #f4eeeb 10%, transparent);
+    position: relative; z-index: 4;
+    background: #0a0809; border-top: 1px solid var(--f-hair); color: var(--f-soft);
+    font-family: "Geist", system-ui, sans-serif; font-size: 0.92rem; line-height: 1.6;
+}
+.site-foot__in {
+    max-width: 72rem; margin-inline: auto; padding: clamp(3rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 5.5rem) 2.5rem;
+    display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 2.5rem 2rem;
+}
+.site-foot__brand p { margin: 0.75rem 0 1.25rem; max-width: 30ch; }
+.site-foot__mark {
+    font-family: "Bricolage Grotesque", "Geist", system-ui, sans-serif; font-weight: 700; font-size: 1.25rem;
+    letter-spacing: -0.02em; color: var(--f-ink); text-decoration: none;
+}
+.site-foot__cta {
+    display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 1.1rem; border-radius: 999px;
+    color: var(--f-ink); text-decoration: none; font-weight: 600; font-size: 0.88rem;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--f-accent) 65%, transparent);
+    transition: background-color 160ms ease;
+}
+.site-foot__cta:hover { background: color-mix(in oklab, var(--f-accent) 12%, transparent); }
+.site-foot__col h2 {
+    margin: 0 0 1rem; font-family: inherit; font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--f-ink);
+}
+.site-foot__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.site-foot a:not(.site-foot__mark):not(.site-foot__cta) { color: var(--f-soft); text-decoration: none; transition: color 160ms ease; overflow-wrap: anywhere; }
+.site-foot a:not(.site-foot__mark):not(.site-foot__cta):hover { color: var(--f-ink); }
+.site-foot a:focus-visible { outline: 2px solid var(--f-accent); outline-offset: 3px; border-radius: 4px; }
+.site-foot__bottom {
+    max-width: 72rem; margin-inline: auto; padding: 1.25rem clamp(1.25rem, 5vw, 5.5rem) 1.75rem;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 1.5rem;
+    border-top: 1px solid var(--f-hair); font-size: 0.84rem;
+}
+.site-foot__bottom p { margin: 0; }
+.site-foot__bottom nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+@media (max-width: 960px) {
+    .site-foot__in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .site-foot__brand { grid-column: 1 / -1; }
+}
+@media (max-width: 420px) {
+    .site-foot__in { gap: 2rem 1.25rem; }
+}

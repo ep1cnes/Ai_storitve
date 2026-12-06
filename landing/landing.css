@@ -309,8 +309,6 @@ body { font-weight: 400; letter-spacing: 0.002em; }
   .board__row:hover .board__name { color: var(--sc-accent); transform: translateX(10px); }
 }
 .close__act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sc-5); margin-top: var(--sc-7); }
-.foot { display: flex; gap: var(--sc-5); margin-top: var(--sc-7); font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
-.foot a { color: inherit; }
 
 /* ------------------------------------------------------------- mobile */
 @media (max-width: 860px) {
@@ -351,7 +349,6 @@ body { font-weight: 400; letter-spacing: 0.002em; }
   .board__name { font-size: var(--sc-t-xl); }
   .close__title { margin-bottom: var(--sc-5); }
   .close__act { margin-top: var(--sc-5); }
-  .foot { margin-top: var(--sc-5); }
 }
 
 /* ----------------------------------------------------- reduced motion */

@@ -67,3 +67,72 @@ function zgornja_vrstica() {
 <?php
     return ob_get_clean();
 }
+
+// Spodnja vrstica (noga) v stolpcih. Ista na začetni strani in podstraneh.
+function spodnja_vrstica() {
+    $kategorije = storitve();
+    ob_start(); ?>
+<footer class="site-foot">
+    <div class="site-foot__in">
+        <div class="site-foot__brand">
+            <a class="site-foot__mark" href="index.php">AI Storitve</a>
+            <p>Slike, videi in avtomatizacija z AI ter preizkušeni prompti, orodja in tutoriali. V slovenščini.</p>
+            <a class="site-foot__cta" href="storitve.php">Poglej storitve</a>
+        </div>
+
+        <nav class="site-foot__col" aria-label="Storitve">
+            <h2>Storitve</h2>
+            <ul>
+                <?php foreach ($kategorije as $kljuc => $k): ?>
+                    <li><a href="storitve.php#<?= $kljuc ?>"><?= e($k["naslov"]) ?></a></li>
+                <?php endforeach; ?>
+                <li><a href="storitve.php">Vse storitve in cene</a></li>
+            </ul>
+        </nav>
+
+        <nav class="site-foot__col" aria-label="Raziskuj">
+            <h2>Raziskuj</h2>
+            <ul>
+                <li><a href="prompti.php">Prompti</a></li>
+                <li><a href="prompti.php#oddaj">Predlagaj prompt</a></li>
+                <li><a href="orodja.php">Orodja</a></li>
+                <li><a href="tutorials.php">Tutoriali</a></li>
+            </ul>
+        </nav>
+
+        <nav class="site-foot__col" aria-label="Pomoč">
+            <h2>Pomoč</h2>
+            <ul>
+                <li><a href="podpora.php">Podpora</a></li>
+                <li><a href="mailto:info@aistoritve.eu">info@aistoritve.eu</a></li>
+                <?php if (je_prijavljen()): ?>
+                    <?php if (je_admin()): ?><li><a href="admin.php">Admin meni</a></li><?php endif; ?>
+                    <li><a href="odjava.php">Odjava</a></li>
+                <?php else: ?>
+                    <li><a href="prijava.php">Prijava</a></li>
+                    <li><a href="registracija.php">Registracija</a></li>
+                <?php endif; ?>
+            </ul>
+        </nav>
+
+        <nav class="site-foot__col" aria-label="Družbena omrežja">
+            <h2>Sledi nam</h2>
+            <ul>
+                <li><a href="#">Facebook</a></li>
+                <li><a href="#">Instagram</a></li>
+                <li><a href="#">TikTok</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="site-foot__bottom">
+        <p>© <?= date("Y") ?> AI Storitve</p>
+        <nav aria-label="Pravno">
+            <a href="zasebnost.php">Politika zasebnosti</a>
+            <a href="pogoji.php">Pogoji uporabe</a>
+        </nav>
+    </div>
+</footer>
+<?php
+    return ob_get_clean();
+}
