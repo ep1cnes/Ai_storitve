@@ -13,16 +13,22 @@ RewriteEngine On
 RewriteCond $0#%{REQUEST_URI} ^([^#]*)#(.*)\1$
 RewriteRule ^.*$ - [E=BASE:%2]
 
+# Polni naslov za preusmeritve: za proxyjem (Render) Apache ne ve za https in vrata 443,
+# zato shemo vzamemo iz X-Forwarded-Proto, gostitelja pa iz glave Host
+RewriteRule ^ - [E=PROTO:%{REQUEST_SCHEME}]
+RewriteCond %{HTTP:X-Forwarded-Proto} ^https$ [NC]
+RewriteRule ^ - [E=PROTO:https]
+
 # Stari naslovi s .php (iz zaznamkov, iskalnikov) -> trajna preusmeritev na naslov brez .php.
 # Samo GET, da se poslani obrazci ne izgubijo. google.php ostane (povratni naslov pri Googlu).
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
 RewriteCond %{THE_REQUEST} \s[^?\s]*\.php[\s?]
-RewriteRule ^index\.php$ %{ENV:BASE} [R=301,L]
+RewriteRule ^index\.php$ %{ENV:PROTO}://%{HTTP_HOST}%{ENV:BASE} [R=301,L]
 
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
 RewriteCond %{THE_REQUEST} \s[^?\s]*\.php[\s?]
 RewriteCond $1 !^(google|stripe-webhook)$
-RewriteRule ^([a-z0-9_-]+)\.php$ %{ENV:BASE}$1 [R=301,L,NC]
+RewriteRule ^([a-z0-9_-]+)\.php$ %{ENV:PROTO}://%{HTTP_HOST}%{ENV:BASE}$1 [R=301,L,NC]
 
 # Naslov brez .php -> ustrezna datoteka .php
 RewriteCond %{REQUEST_FILENAME} !-f
