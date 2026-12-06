@@ -43,7 +43,7 @@ include "glava.php";
 
     <header class="page-head">
         <h1 class="page-title">Prompti</h1>
-        <p class="page-lede">Vsi pregledani prompti na enem mestu. Poišči, kopiraj, prilepi. Klikni naslov za celoten prompt.</p>
+        <p class="page-lede">Vsi pregledani prompti na enem mestu. Poišči, kopiraj, prilepi. Klikni Prikaži vse za celoten prompt.</p>
     </header>
 
     <div class="prompt-tools">

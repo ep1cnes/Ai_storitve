@@ -145,6 +145,16 @@ body > .container { padding-top: clamp(3rem, 7vw, 6rem); padding-bottom: clamp(4
     overflow-wrap: anywhere;
 }
 .prompt-card.expanded .prompt-text { display: block; -webkit-line-clamp: unset; overflow: visible; color: var(--ink); white-space: pre-line; }
+.show-more {
+    display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.6rem; padding: 0;
+    border: 0; background: none; cursor: pointer;
+    font-size: 0.85rem; font-weight: 600; color: var(--accent);
+    text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--accent) 45%, transparent); text-underline-offset: 0.3em;
+}
+.show-more:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
+.show-more::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 200ms var(--ease); }
+.show-more[aria-expanded="true"]::after { transform: translateY(1px) rotate(-135deg); }
+.show-more[hidden] { display: none; }
 .prompt-meta { font-size: 0.8rem; letter-spacing: 0.04em; color: var(--ink-soft); margin: -0.2rem 0 0.6rem; }
 .copy-btn {
     flex-shrink: 0; min-height: 2.5rem; padding: 0 1.1rem; border-radius: 999px; cursor: pointer;

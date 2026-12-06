@@ -13,25 +13,43 @@ function resetBtn(btn) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-    const cards = document.querySelectorAll(".prompt-card");
+    // "Prikaži vse": gumb pod vsakim promptom, ki je skrajšan na tri vrstice. Klik na naslov naredi isto.
+    const kartice = document.querySelectorAll(".prompt-card");
+    const nastavi = (kartica, odprta) => {
+        kartica.classList.toggle("expanded", odprta);
+        const gumb = kartica.querySelector(".show-more");
+        if (gumb) {
+            gumb.textContent = odprta ? "Skrij" : "Prikaži vse";
+            gumb.setAttribute("aria-expanded", odprta ? "true" : "false");
+        }
+    };
 
-    document.querySelectorAll(".prompt-title").forEach(title => {
-        title.addEventListener("click", function (e) {
-            e.stopPropagation();
-            const card = this.closest(".prompt-card");
+    kartice.forEach(kartica => {
+        const besedilo = kartica.querySelector(".prompt-text");
+        if (!besedilo) return;
+        const gumb = document.createElement("button");
+        gumb.type = "button";
+        gumb.className = "show-more";
+        gumb.textContent = "Prikaži vse";
+        gumb.setAttribute("aria-expanded", "false");
+        if (besedilo.id) gumb.setAttribute("aria-controls", besedilo.id);
+        gumb.addEventListener("click", () => nastavi(kartica, !kartica.classList.contains("expanded")));
+        besedilo.after(gumb);
 
-            cards.forEach(c => {
-                if (c !== card) c.classList.remove("expanded");
-            });
-            card.classList.toggle("expanded");
-        });
+        const naslov = kartica.querySelector(".prompt-title");
+        if (naslov) naslov.addEventListener("click", () => nastavi(kartica, !kartica.classList.contains("expanded")));
     });
 
-    document.addEventListener("click", function (e) {
-        cards.forEach(card => {
-            if (!card.contains(e.target)) card.classList.remove("expanded");
-        });
+    // gumb je viden samo pri promptih, ki ne gredo v tri vrstice
+    const preveri = () => kartice.forEach(kartica => {
+        const besedilo = kartica.querySelector(".prompt-text");
+        const gumb = kartica.querySelector(".show-more");
+        if (!besedilo || !gumb || kartica.classList.contains("expanded")) return;
+        gumb.hidden = besedilo.scrollHeight <= besedilo.clientHeight + 2;
     });
+    preveri();
+    window.addEventListener("resize", preveri);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(preveri);
 
     const popup = document.getElementById("popup");
     if (popup) {
