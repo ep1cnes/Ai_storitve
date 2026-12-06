@@ -1,7 +1,8 @@
 <?php
 // Povezava z bazo podatkov (PDO).
 // Glavna baza je Neon (Postgres): naslov je v DATABASE_URL (lokalno v .env.local, na Renderju v Environment).
-// Če DATABASE_URL ni nastavljen, stran uporabi MySQL iz config.php (phpMyAdmin).
+// Če DATABASE_URL ni nastavljen ali je v config.php "baza" => "mysql", stran uporabi MySQL (phpMyAdmin).
+// Lokalno (XAMPP) je tako mogoče preizkusiti spremembe, ne da bi se dotaknil prave baze na Neonu.
 // phpMyAdmin uskladiš z Neonom z ukazom: php sinhroniziraj.php
 
 function nalozi_nastavitve() {
@@ -21,6 +22,12 @@ function nalozi_nastavitve() {
             "google_client_id"     => getenv("GOOGLE_CLIENT_ID") ?: "",
             "google_client_secret" => getenv("GOOGLE_CLIENT_SECRET") ?: "",
             "google_redirect_uri"  => getenv("GOOGLE_REDIRECT_URI") ?: "",
+            "stripe_vklop"          => getenv("STRIPE_VKLOP") === "1",
+            "stripe_secret_key"     => getenv("STRIPE_SECRET_KEY") ?: "",
+            "stripe_webhook_secret" => getenv("STRIPE_WEBHOOK_SECRET") ?: "",
+            "resend_api_key"        => getenv("RESEND_API_KEY") ?: "",
+            "resend_od"             => getenv("RESEND_FROM") ?: "AI Storitve <obvestila@aistoritve.eu>",
+            "obvestila_email"       => getenv("OBVESTILA_EMAIL") ?: "",
         ];
     }
     $n["database_url"] = neon_url();
@@ -62,6 +69,9 @@ function pdo_neon($url) {
     return new PDO($dsn, urldecode($d["user"] ?? ""), urldecode($d["pass"] ?? ""), [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        // Neonov pooler (PgBouncer): brez pripravljenih stavkov na strežniku. Sicer sprostitev starega stavka
+        // tiho spodleti in prekine transakcijo. Vrednosti PDO še vedno varno ubeži.
+        PDO::ATTR_EMULATE_PREPARES => true,
     ]);
 }
 
@@ -80,7 +90,7 @@ function db() {
     if ($pdo !== null) return $pdo;
     $n = nalozi_nastavitve();
     try {
-        if ($n["database_url"] !== "") {
+        if ($n["database_url"] !== "" && ($n["baza"] ?? "") !== "mysql") {
             $pdo = pdo_neon($n["database_url"]);
         } elseif (!empty($n["db_streznik"])) {
             $pdo = pdo_mysql($n);

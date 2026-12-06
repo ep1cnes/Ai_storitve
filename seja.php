@@ -30,3 +30,17 @@ function preveri_csrf() {
 function e($besedilo) {
     return htmlspecialchars($besedilo, ENT_QUOTES, "UTF-8");
 }
+
+// Pot do CSS/JS z različico (čas spremembe datoteke), da brskalnik po posodobitvi ne uporabi stare kopije
+function v($pot) {
+    $cas = @filemtime(__DIR__ . "/" . $pot);
+    return $pot . ($cas ? "?v=" . $cas : "");
+}
+
+// Zaščita pred zaporednim pošiljanjem obrazcev (naročila, tiketi): največ en vnos na $sekund na sejo
+function prehitro($kljuc, $sekund = 30) {
+    $zadnji = $_SESSION["zadnji_" . $kljuc] ?? 0;
+    if (time() - $zadnji < $sekund) return true;
+    $_SESSION["zadnji_" . $kljuc] = time();
+    return false;
+}

@@ -288,6 +288,154 @@ body > .container { padding-top: clamp(3rem, 7vw, 6rem); padding-bottom: clamp(4
 .form-legal { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--ink-soft); text-align: center; }
 .form-legal a { color: var(--ink); }
 
+/* ------------------------------------------- prompti: iskanje + oddaja */
+.prompt-tools { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1rem; }
+.prompt-tools .search-bar { flex: 1; margin: 0; }
+.btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 70%, transparent); }
+.btn--ghost:hover { background: color-mix(in oklab, var(--accent) 12%, transparent); }
+.prompt-tools__add { min-height: 3.25rem; }
+.prompt-badge {
+    display: inline-block; vertical-align: 0.15em; margin-left: 0.4rem; padding: 0.1rem 0.5rem; border-radius: 999px;
+    background: color-mix(in oklab, var(--accent) 16%, transparent); color: var(--accent);
+    font-family: var(--text); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.link-btn { padding: 0; border: 0; background: none; color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.3em; cursor: pointer; }
+
+.oddaja {
+    width: min(36rem, calc(100vw - 2rem)); max-height: calc(100svh - 2rem); padding: 0; border: 0;
+    background: transparent; color: var(--ink); overflow: visible;
+}
+.oddaja[open] { animation: pop 260ms var(--ease) both; }
+.oddaja::backdrop { background: color-mix(in oklab, var(--canvas) 72%, transparent); backdrop-filter: blur(4px); }
+.oddaja .oddaja__form { margin: 0; background: var(--card); box-shadow: var(--edge), 0 24px 60px -12px hsl(340 30% 2% / 0.8); }
+.oddaja .form-title { margin-bottom: 0.25rem; padding-right: 2.5rem; }
+.oddaja .form-note { margin: 0 0 0.5rem; }
+.oddaja__zapri {
+    position: absolute; top: 0.9rem; right: 0.9rem; z-index: 1; width: 2.25rem; height: 2.25rem; border: 0; border-radius: 999px;
+    background: transparent; color: var(--ink-soft); font-size: 1.5rem; line-height: 1; cursor: pointer;
+}
+.oddaja__zapri:hover { color: var(--ink); background: color-mix(in oklab, var(--ink) 8%, transparent); }
+@media (max-width: 640px) {
+    .prompt-tools { flex-direction: column; align-items: stretch; }
+}
+
+/* ------------------------------------------- naročilo, podpora, admin */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-note--top { margin: -0.5rem 0 0.5rem; }
+.order-sum {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 1rem 1.1rem; margin-bottom: 0.5rem; border-radius: var(--r-sm);
+    background: color-mix(in oklab, var(--accent) 8%, var(--canvas)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 35%, transparent);
+}
+.order-sum p { margin: 0; }
+.order-sum__name { font-weight: 600; }
+.order-sum__pkg { font-size: 0.88rem; color: var(--ink-soft); }
+.order-sum__price { font-family: var(--display); font-weight: 600; font-size: 1.4rem; white-space: nowrap; }
+.order-done .form-title { margin-bottom: 0.5rem; }
+.order-done .form-note { margin-top: 0.5rem; }
+
+.admin-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 2rem; }
+.admin-tabs a {
+    display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.6rem 1.1rem; border-radius: 999px;
+    color: var(--ink-soft); text-decoration: none; font-weight: 500;
+    box-shadow: inset 0 0 0 1px var(--hair-strong); transition: color 160ms var(--ease), background-color 160ms var(--ease);
+}
+.admin-tabs a:hover { color: var(--ink); }
+.admin-tabs a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); box-shadow: none; }
+.admin-tabs span { font-size: 0.78rem; opacity: 0.8; }
+.admin-tabs span.is-new { color: var(--accent); opacity: 1; font-weight: 600; }
+.admin-tabs a[aria-current="page"] span.is-new { color: var(--accent-ink); }
+
+.admin-item {
+    padding: 1.25rem 1.4rem; margin-bottom: 1rem; border-radius: var(--r);
+    background: var(--surface); box-shadow: var(--edge), var(--shadow);
+}
+.admin-item.is-closed { opacity: 0.6; }
+.admin-actions--flat { border-top: 0; padding-top: 0.75rem; }
+.admin-item__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.admin-item__title { font-family: var(--display); font-weight: 600; font-size: 1.15rem; letter-spacing: -0.015em; margin: 0; }
+.admin-item__meta { margin: 0.35rem 0 0; font-size: 0.88rem; color: var(--ink-soft); }
+.admin-item__meta a { color: var(--ink); text-decoration-color: var(--accent); }
+.admin-item__meta strong { color: var(--ink); }
+.admin-item__text { margin: 0.9rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.admin-item__form { display: flex; gap: 0.5rem; align-items: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--hair); }
+.admin-item__form select {
+    min-height: 2.4rem; padding: 0 2rem 0 0.9rem; border-radius: 999px; border: 1px solid var(--hair-strong);
+    background: var(--canvas); color: var(--ink);
+}
+.status { flex: none; padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; white-space: nowrap;
+    background: color-mix(in oklab, var(--ink) 10%, transparent); color: var(--ink-soft); }
+.status--placano { background: color-mix(in oklab, #7ed4a0 18%, transparent); color: #9be3b6; }
+.status--povprasevanje, .status--v_delu { background: color-mix(in oklab, var(--accent) 18%, transparent); color: var(--accent); }
+.status--preklicano { background: color-mix(in oklab, var(--danger) 16%, transparent); color: #f3b1a7; }
+
+/* ------------------------------------------------------------ storitve */
+.container--wide { max-width: 72rem; }
+.cat-jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem; }
+.cat-jump a {
+    padding: 0.5rem 1rem; border-radius: 999px; font-size: 0.9rem; color: var(--ink-soft); text-decoration: none;
+    box-shadow: inset 0 0 0 1px var(--hair-strong); transition: color 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+.cat-jump a:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-soft); }
+.cat { padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--hair); scroll-margin-top: calc(var(--bar-h) + 1rem); }
+.cat__head { margin-bottom: 2rem; }
+.cat__title { font-family: var(--display); font-weight: 600; font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.6rem); letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 0.6rem; }
+.cat__lede { margin: 0; color: var(--ink-soft); max-width: 50ch; }
+.service {
+    display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 1.5rem 3rem; align-items: center;
+    padding-block: 1.75rem; border-top: 1px solid var(--hair);
+}
+.cat__head + .service { border-top: 0; padding-top: 0.5rem; }
+.service__name { font-family: var(--display); font-weight: 600; font-size: 1.25rem; letter-spacing: -0.015em; margin: 0 0 0.4rem; }
+.service__desc { margin: 0; color: var(--ink-soft); font-size: 0.95rem; text-wrap: pretty; }
+.service__note { margin: 0.6rem 0 0; font-size: 0.85rem; color: color-mix(in oklab, var(--ink-soft) 80%, transparent); }
+.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; align-items: center; }
+.tier {
+    position: relative; display: flex; flex-direction: column; gap: 0.15rem; padding: 1.1rem 1.1rem 1rem;
+    border-radius: var(--r-sm); background: color-mix(in oklab, var(--card) 80%, transparent);
+    box-shadow: var(--edge), inset 0 0 0 1px var(--hair);
+}
+.tier__qty { font-size: 0.85rem; color: var(--ink-soft); }
+.tier__price { font-family: var(--display); font-weight: 600; font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); white-space: nowrap; }
+.tier__unit { font-size: 0.78rem; color: color-mix(in oklab, var(--ink-soft) 80%, transparent); min-height: 1.2em; }
+.tier__cta {
+    margin-top: 0.75rem; display: inline-flex; align-items: center; justify-content: center; min-height: 2.25rem;
+    border-radius: 999px; font-size: 0.85rem; font-weight: 600; text-decoration: none; color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--hair-strong); transition: background-color 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+.tier__cta:hover { box-shadow: inset 0 0 0 1px var(--ink-soft); }
+.tier--best {
+    padding-block: 1.6rem 1.25rem;
+    background: color-mix(in oklab, var(--accent) 9%, var(--card));
+    box-shadow: var(--edge), inset 0 0 0 1px color-mix(in oklab, var(--accent) 65%, transparent), 0 18px 40px -18px hsl(10 60% 50% / 0.35);
+}
+.tier--best .tier__price { font-size: 1.75rem; }
+.tier--best .tier__unit { color: var(--accent); }
+.tier--best .tier__cta { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.tier--best .tier__cta:hover { background: var(--accent-hover); }
+.tier__badge {
+    position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); white-space: nowrap;
+    padding: 0.2rem 0.65rem; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em;
+}
+.cat-foot { margin: 1rem 0 clamp(3rem, 6vw, 5rem); color: var(--ink-soft); }
+.cat-foot a { color: var(--accent); }
+@media (max-width: 860px) {
+    .service { grid-template-columns: 1fr; }
+    .cat { scroll-margin-top: 7.5rem; }
+}
+@media (max-width: 600px) {
+    /* na telefonu paketi drug pod drugim: količina in cena levo, gumb desno */
+    .tiers { grid-template-columns: 1fr; gap: 0.6rem; }
+    .tier, .tier--best { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "qty cta" "price cta" "unit cta"; column-gap: 1rem; padding: 0.9rem 1rem; }
+    .tier--best { padding-top: 1.3rem; }
+    .tier__qty { grid-area: qty; } .tier__price { grid-area: price; } .tier__unit { grid-area: unit; }
+    .tier__cta { grid-area: cta; align-self: center; margin-top: 0; padding-inline: 1.1rem; }
+    .tier__price, .tier--best .tier__price { font-size: 1.3rem; }
+    .tier__badge { left: 1rem; transform: translateY(-50%); }
+}
+
 /* ------------------------------------------------------------ mobilno */
 @media (max-width: 860px) {
     :root { --bar-h: 3.5rem; }
@@ -304,7 +452,8 @@ body > .container { padding-top: clamp(3rem, 7vw, 6rem); padding-bottom: clamp(4
 
     .prompt-card { flex-direction: column; padding: 1.25rem; }
     .copy-btn { align-self: flex-start; }
-    .search-bar { flex-direction: column; }
+    .search-bar { gap: 0.5rem; }
+    .search-bar .submit-btn { padding-inline: 1.1rem; }
     .tutorial-card { grid-template-columns: 1fr auto; }
     .tutorial-card .tutorial-author { grid-column: 1 / -1; }
     .tools-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }

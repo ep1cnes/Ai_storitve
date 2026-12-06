@@ -5,6 +5,8 @@
 //   G:\XAMPP\php\php.exe sinhroniziraj.php            Neon -> phpMyAdmin (običajno)
 //   G:\XAMPP\php\php.exe sinhroniziraj.php v-neon     phpMyAdmin -> Neon (samo ob prvem prenosu)
 //   G:\XAMPP\php\php.exe sinhroniziraj.php shema      ustvari tabele v Neonu (baza-neon.sql)
+//   G:\XAMPP\php\php.exe sinhroniziraj.php storitve-v-neon   storitve in cene phpMyAdmin -> Neon
+//                                                      (uporabnikov in promptov ne spremeni)
 //
 // Ciljna baza dobi natanko iste uporabnike in prompte kot izvorna (z istimi id-ji).
 
@@ -29,22 +31,28 @@ function shema($neon) {
     foreach (array_filter(array_map("trim", explode(";", $sql))) as $stavek) $neon->exec($stavek);
 }
 
-function prenesi(PDO $iz, PDO $v) {
+// Kopira tabele z istimi id-ji: v cilju najprej izbriše (v obratnem vrstnem redu), nato vstavi.
+// $neobvezne: tabele, ki jih v izvoru morda še ni (takrat jih preskoči in v cilju ne spremeni).
+function kopiraj(PDO $iz, PDO $v, array $tabele, array $neobvezne = []) {
     $pg = $v->getAttribute(PDO::ATTR_DRIVER_NAME) === "pgsql";
-    $uporabniki = $iz->query("SELECT id, ime, email, geslo, vloga, ustvarjen FROM uporabniki ORDER BY id")->fetchAll();
-    $prompti    = $iz->query("SELECT id, naslov, besedilo, odobren, na_prvi_strani, avtor_id, ustvarjen FROM prompti ORDER BY id")->fetchAll();
+    $podatki = [];
+    foreach ($tabele as $t => $stolpci) {
+        try {
+            $podatki[$t] = $iz->query("SELECT $stolpci FROM $t ORDER BY id")->fetchAll();
+        } catch (PDOException $e) {
+            if (!in_array($t, $neobvezne, true)) throw $e;
+        }
+    }
 
     $v->beginTransaction();
     try {
-        $v->exec("DELETE FROM prompti");
-        $v->exec("DELETE FROM uporabniki");
-
-        $s = $v->prepare("INSERT INTO uporabniki (id, ime, email, geslo, vloga, ustvarjen) VALUES (?, ?, ?, ?, ?, ?)");
-        foreach ($uporabniki as $u) $s->execute(array_values($u));
-
-        $s = $v->prepare("INSERT INTO prompti (id, naslov, besedilo, odobren, na_prvi_strani, avtor_id, ustvarjen) VALUES (?, ?, ?, ?, ?, ?, ?)");
-        foreach ($prompti as $p) $s->execute(array_values($p));
-
+        foreach (array_reverse(array_keys($podatki)) as $t) $v->exec("DELETE FROM $t");
+        foreach ($podatki as $t => $vrstice) {
+            $stolpci = $tabele[$t];
+            $mesta = implode(", ", array_fill(0, count(explode(",", $stolpci)), "?"));
+            $s = $v->prepare("INSERT INTO $t ($stolpci) VALUES ($mesta)");
+            foreach ($vrstice as $vrstica) $s->execute(array_values($vrstica));
+        }
         $v->commit();
     } catch (Throwable $e) {
         $v->rollBack();
@@ -52,7 +60,7 @@ function prenesi(PDO $iz, PDO $v) {
     }
 
     // naslednji novi id mora biti za zadnjim prenesenim
-    foreach (["uporabniki", "prompti"] as $t) {
+    foreach (array_keys($podatki) as $t) {
         if ($pg) {
             $v->exec("SELECT setval(pg_get_serial_sequence('$t', 'id'), COALESCE((SELECT MAX(id) FROM $t), 0) + 1, false)");
         } else {
@@ -60,24 +68,58 @@ function prenesi(PDO $iz, PDO $v) {
             $v->exec("ALTER TABLE $t AUTO_INCREMENT = $naslednji");
         }
     }
-    return [count($uporabniki), count($prompti)];
+    return array_map("count", $podatki);
+}
+
+// Storitve in cene. Uporabnikov, promptov, naročil in tiketov ne spremeni.
+function prenesi_storitve(PDO $iz, PDO $v) {
+    return kopiraj($iz, $v, [
+        "storitve_kategorije" => "id, kljuc, naslov, kratko, opis, vrstni_red",
+        "storitve"            => "id, kategorija_id, ime, opis, opomba, vrstni_red",
+        "storitve_paketi"     => "id, storitev_id, kolicina, cena, cena_centi, mesecno, enota, priporocen, vrstni_red",
+    ]);
+}
+
+// Uporabniki, prompti ter (če že obstajajo v izvoru) naročila in tiketi
+function prenesi(PDO $iz, PDO $v) {
+    return kopiraj($iz, $v, [
+        "uporabniki" => "id, ime, email, geslo, vloga, ustvarjen",
+        "prompti"    => "id, naslov, besedilo, odobren, na_prvi_strani, avtor_id, ustvarjen",
+        "narocila"   => "id, paket_id, storitev, paket, cena, cena_centi, mesecno, uporabnik_id, ime, email, opis, status, stripe_seja, ustvarjeno, izbrisano",
+        "tiketi"     => "id, uporabnik_id, ime, email, zadeva, sporocilo, status, ustvarjen",
+    ], ["narocila", "tiketi"]);
+}
+
+function povzetek(array $st) {
+    $imena = ["uporabniki" => "uporabnikov", "prompti" => "promptov", "narocila" => "naročil", "tiketi" => "tiketov",
+              "storitve_kategorije" => "kategorij", "storitve" => "storitev", "storitve_paketi" => "paketov"];
+    $deli = [];
+    foreach ($st as $t => $n) $deli[] = $n . " " . ($imena[$t] ?? $t);
+    return implode(", ", $deli);
 }
 
 try {
     if ($ukaz === "shema") {
         shema($neon);
-        echo "Tabele v Neonu so pripravljene.\n";
+        echo "Tabele v Neonu so pripravljene.
+";
     } elseif ($ukaz === "v-neon") {
         shema($neon);
-        [$u, $p] = prenesi($mysql, $neon);
-        echo "phpMyAdmin -> Neon: $u uporabnikov, $p promptov.\n";
+        echo "phpMyAdmin -> Neon: " . povzetek(prenesi($mysql, $neon)) . ".
+";
+    } elseif ($ukaz === "storitve-v-neon") {
+        shema($neon);
+        echo "phpMyAdmin -> Neon: " . povzetek(prenesi_storitve($mysql, $neon)) . ".
+";
     } elseif ($ukaz === "iz-neona") {
-        [$u, $p] = prenesi($neon, $mysql);
-        echo "Neon -> phpMyAdmin: $u uporabnikov, $p promptov.\n";
+        echo "Neon -> phpMyAdmin: " . povzetek(prenesi($neon, $mysql)) . ".
+";
     } else {
-        echo "Neznan ukaz. Uporabi: (nič), v-neon ali shema.\n";
+        echo "Neznan ukaz. Uporabi: (nič), v-neon, shema ali storitve-v-neon.
+";
     }
 } catch (Throwable $e) {
-    fwrite(STDERR, "Napaka: " . $e->getMessage() . "\n");
+    fwrite(STDERR, "Napaka: " . $e->getMessage() . "
+");
     exit(1);
 }

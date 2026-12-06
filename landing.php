@@ -1,6 +1,7 @@
 <?php
 // Scroll landing za AI Storitve. Gradnja: scrollcraft/builds/ai-storitve/BRIEF.md
 include "seja.php";
+require_once __DIR__ . "/meni.php";
 
 // Knjižnica (vrhunec strani): pravi odobreni prompti iz baze
 $prompti = poizvedba(
@@ -44,44 +45,20 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Storitve · prompti, orodja in tutoriali</title>
-<meta name="description" content="Preizkušeni prompti, izbrana AI orodja in kratki tutoriali. Predlagaj svoj prompt za knjižnico.">
+<meta name="description" content="Preizkušeni prompti, izbrana AI orodja in kratki tutoriali. Predlagaj svoj prompt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Geist:wght@400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="landing/scrollcraft.css">
-<link rel="stylesheet" href="landing/landing.css">
+<link rel="stylesheet" href="<?= v("landing/scrollcraft.css") ?>">
+<link rel="stylesheet" href="<?= v("landing/landing.css") ?>">
+<link rel="stylesheet" href="<?= v("meni.css") ?>">
+<script src="<?= v("meni.js") ?>" defer></script>
 </head>
 <body>
 
 <div class="sc-grain" aria-hidden="true"></div>
 
-<header class="bar">
-  <a class="bar__mark" href="index.php">AI Storitve</a>
-  <nav class="tabs" aria-label="Glavni meni">
-    <a class="tabs__tab" href="prompti.php">Prompti</a>
-    <a class="tabs__tab" href="knjiznica.php">Knjižnica</a>
-    <a class="tabs__tab" href="orodja.php">Orodja</a>
-    <a class="tabs__tab" href="tutorials.php">Tutoriali</a>
-    <?php if ($prijavljen): ?>
-      <?php if (je_admin()): ?><a class="tabs__tab tabs__tab--m" href="admin.php">Admin</a><?php endif; ?>
-      <a class="tabs__tab tabs__tab--m" href="odjava.php">Odjava</a>
-    <?php else: ?>
-      <a class="tabs__tab tabs__tab--m" href="prijava.php">Prijava</a>
-      <a class="tabs__tab tabs__tab--m" href="registracija.php">Registracija</a>
-    <?php endif; ?>
-  </nav>
-  <div class="bar__end">
-    <?php if ($prijavljen): ?>
-      <span class="bar__user"><?= e($_SESSION["ime"]) ?><?= je_admin() ? ' <span class="badge">ADMIN</span>' : "" ?></span>
-      <?php if (je_admin()): ?><a class="bar__link" href="admin.php">Admin meni</a><?php endif; ?>
-      <a class="bar__link" href="odjava.php">Odjava</a>
-    <?php else: ?>
-      <a class="bar__link" href="prijava.php">Prijava</a>
-      <a class="bar__link" href="registracija.php">Registracija</a>
-    <?php endif; ?>
-    <a class="btn btn--accent btn--sm" href="prompti.php#oddaj">Predlagaj prompt</a>
-  </div>
-</header>
+<?= zgornja_vrstica() ?>
 
 <main>
 
@@ -106,7 +83,7 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
         <p class="hero__sub">Preizkušeni prompti, izbrana AI orodja in kratki tutoriali. Vse na enem mestu, v slovenščini.</p>
         <div class="hero__actions">
           <a class="btn btn--accent" href="prompti.php#oddaj">Predlagaj prompt</a>
-          <a class="btn btn--ghost" href="knjiznica.php">Poglej prompte</a>
+          <a class="btn btn--ghost" href="prompti.php">Poglej prompte</a>
         </div>
       </div>
 
@@ -121,6 +98,33 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
       <p class="hero__credit" data-sc-cue="0.42 1 0.2 0.08">Delo za House of Magic Cocktails</p>
     </div>
   </section>
+
+  <!-- STORITVE · flow. First thing after the hero: what we do and what it costs. -->
+  <?php if (storitve()): ?>
+  <section id="storitve" class="sector sector--storitve sc-section" data-sc-act="flow" data-sector="storitve">
+    <div class="plate plate--storitve" aria-hidden="true"><img src="landing/img/bg-close.webp" alt="" loading="lazy" decoding="async"></div>
+    <div class="sc-wrap">
+      <div class="svc-head" data-sc-in>
+        <h2 class="h2">Naše storitve.</h2>
+        <p class="body">Slike, videi in avtomatizacija z AI. Cene so znane vnaprej, začneš lahko že z enim kosom.</p>
+      </div>
+      <div class="svc-grid" data-sc-in data-sc-stagger="90">
+        <?php foreach (storitve() as $kljuc => $k): ?>
+          <a class="svc" href="storitve.php#<?= $kljuc ?>">
+            <h3 class="svc__title"><?= e($k["naslov"]) ?></h3>
+            <p class="svc__desc"><?= e($k["opis"]) ?></p>
+            <ul class="svc__list">
+              <?php foreach ($k["storitve"] as $st): ?>
+                <li><span><?= e($st["ime"]) ?></span><span class="svc__od">od <?= e(storitev_od($st)) ?></span></li>
+              <?php endforeach; ?>
+            </ul>
+            <span class="svc__more">Cene in paketi</span>
+          </a>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </section>
+  <?php endif; ?>
 
   <!-- ORODJA · flow + bespoke orbit: the tool marks circle slowly, scroll turns the ring further. -->
   <section id="orodja" class="sector sector--orodja sc-section" data-sc-act="flow" data-sector="orodja">
@@ -184,7 +188,7 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
         <div class="lib__intro" data-sc-in>
           <h2 class="h2">Knjižnica promptov</h2>
           <p class="body">Vsak prompt je pregledan, preden pride sem. Kopiraj ga, prilepi in poglej, kaj naredi.</p>
-          <a class="more" href="knjiznica.php">Vseh <?= $st_vseh ?> promptov v knjižnici</a>
+          <a class="more" href="prompti.php">Vseh <?= $st_vseh ?> promptov</a>
         </div>
         <div class="lib__invite" data-sc-in>
           <h2 class="h2">Na polici je še eno mesto.</h2>
@@ -257,8 +261,8 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
       <div class="sc-wrap close">
         <h2 class="close__title">Kam naprej?</h2>
         <ul class="board">
-          <li style="--k:0"><a class="board__row" href="prompti.php"><span class="board__name">Prompti</span><span class="board__what">Izbrani prompti in oddaja svojega</span></a></li>
-          <li style="--k:1"><a class="board__row" href="knjiznica.php"><span class="board__name">Knjižnica</span><span class="board__what">Vsi odobreni prompti z iskanjem</span></a></li>
+          <li style="--k:0"><a class="board__row" href="storitve.php"><span class="board__name">Storitve</span><span class="board__what">Slike, videi in avtomatizacija z AI, s cenami</span></a></li>
+          <li style="--k:1"><a class="board__row" href="prompti.php"><span class="board__name">Prompti</span><span class="board__what">Vsi prompti z iskanjem in oddaja svojega</span></a></li>
           <li style="--k:2"><a class="board__row" href="orodja.php"><span class="board__name">Orodja</span><span class="board__what">Osem orodij za besedilo, slike in video</span></a></li>
           <li style="--k:3"><a class="board__row" href="tutorials.php"><span class="board__name">Tutoriali</span><span class="board__what">Kratki posnetki naših članov</span></a></li>
         </ul>
@@ -271,6 +275,7 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
           <span>AI Storitve</span>
           <a href="zasebnost.php">Zasebnost</a>
           <a href="pogoji.php">Pogoji uporabe</a>
+          <a href="podpora.php">Podpora</a>
           <?php if ($prijavljen): ?><a href="odjava.php">Odjava</a><?php endif; ?>
           <?php if (je_admin()): ?><a href="admin.php">Admin meni</a><?php endif; ?>
         </footer>
@@ -287,8 +292,8 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
     hero.setAttribute('data-sc-span', '1.2');
   }
 </script>
-<script src="landing/scrollcraft.js"></script>
+<script src="<?= v("landing/scrollcraft.js") ?>"></script>
 <script>ScrollCraft.mount(document.body);</script>
-<script src="landing/landing.js"></script>
+<script src="<?= v("landing/landing.js") ?>"></script>
 </body>
 </html>

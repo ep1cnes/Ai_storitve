@@ -17,54 +17,91 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && je_prijavljen()) {
     exit;
 }
 
-// Na tej strani so samo odobreni prompti, ki so nastavljeni kot Primary
-$prompti = poizvedba(
-    "SELECT id, naslov, besedilo FROM prompti WHERE odobren = 1 AND na_prvi_strani = 1 ORDER BY id")->fetchAll();
+// Vsi odobreni prompti z iskanjem. Izbrani (Primary v admin meniju) so na vrhu.
+$iskanje = trim($_GET["q"] ?? "");
+if ($iskanje !== "") {
+    $vzorec = "%" . $iskanje . "%";
+    $like = je_postgres() ? "ILIKE" : "LIKE"; // brez razlikovanja velikih in malih črk
+    $prompti = poizvedba(
+        "SELECT id, naslov, besedilo, na_prvi_strani FROM prompti
+         WHERE odobren = 1 AND (naslov $like ? OR besedilo $like ?)
+         ORDER BY (naslov $like ?) DESC, na_prvi_strani DESC, naslov", [$vzorec, $vzorec, $vzorec])->fetchAll();
+} else {
+    $prompti = poizvedba(
+        "SELECT id, naslov, besedilo, na_prvi_strani FROM prompti
+         WHERE odobren = 1 ORDER BY na_prvi_strani DESC, naslov")->fetchAll();
+}
+$stevilo = count($prompti);
 $poslano = isset($_GET["poslano"]);
 
-$naslov_strani = "Prompti - AI Storitev";
+$naslov_strani = "Prompti - AI Storitve";
 include "glava.php";
 ?>
 
+<main class="main-content">
 <div class="container">
 
     <header class="page-head">
         <h1 class="page-title">Prompti</h1>
-        <p class="page-lede">Izbrani prompti, ki jih največ uporabljamo. Kopiraj, prilepi, poglej rezultat. Imaš svojega? Predlagaj ga spodaj.</p>
+        <p class="page-lede">Vsi pregledani prompti na enem mestu. Poišči, kopiraj, prilepi. Klikni naslov za celoten prompt.</p>
     </header>
 
-<?php if (je_prijavljen()): ?>
-    <form class="prompt-form" id="promptForm" method="post" action="prompti.php">
-        <h2 class="form-title" id="oddaj">Predlagaj prompt</h2>
-        <?= csrf_polje() ?>
-
-        <label for="promptName">Ime prompta</label>
-        <input type="text" id="promptName" name="promptName" maxlength="150" placeholder="Ime tvojega prompta" required>
-
-        <label for="userPrompt">Prompt</label>
-        <textarea id="userPrompt" name="userPrompt" rows="5" placeholder="Napiši prompt, ki ti deluje…" required></textarea>
-
-        <button type="submit" class="submit-btn">Predlagaj prompt</button>
-    </form>
-<?php else: ?>
-    <div class="prompt-form">
-        <h2 class="form-title" id="oddaj">Predlagaj prompt</h2>
-        <p class="form-note">Za oddajo prompta se moraš <a href="prijava.php">prijaviti</a> ali <a href="registracija.php">registrirati</a>.</p>
+    <div class="prompt-tools">
+        <form class="search-bar" method="get" action="prompti.php" role="search">
+            <input type="search" name="q" value="<?= e($iskanje) ?>" placeholder="Išči prompte (npr. lego, upscale, minecraft)" aria-label="Išči prompte">
+            <button type="submit" class="submit-btn">IŠČI</button>
+        </form>
+        <button type="button" class="btn btn--ghost prompt-tools__add" data-odpri-oddajo aria-haspopup="dialog">+ Predlagaj prompt</button>
     </div>
-<?php endif; ?>
+
+    <p class="result-count">
+        <?php if ($iskanje !== ""): ?>
+            Rezultati za »<?= e($iskanje) ?>«: <?= $stevilo ?> &nbsp;·&nbsp; <a href="prompti.php">Počisti iskanje</a>
+        <?php else: ?>
+            Vseh promptov: <?= $stevilo ?>
+        <?php endif; ?>
+    </p>
 
 <?php foreach ($prompti as $prompt): ?>
     <div class="prompt-card">
         <div class="prompt-content">
-            <div class="prompt-title"><?= e($prompt["naslov"]) ?></div>
+            <div class="prompt-title"><?= e($prompt["naslov"]) ?><?php if ($prompt["na_prvi_strani"]): ?> <span class="prompt-badge">Izbrano</span><?php endif; ?></div>
             <div class="prompt-text" id="prompt<?= $prompt["id"] ?>"><?= e($prompt["besedilo"]) ?></div>
         </div>
         <button class="copy-btn" onmouseenter="resetBtn(this)" onclick="copyText('prompt<?= $prompt["id"] ?>', this)">KOPIRAJ</button>
     </div>
 <?php endforeach; ?>
 
-    <p class="form-note center">Več promptov najdeš v <a href="knjiznica.php">knjižnici</a>.</p>
+<?php if ($stevilo === 0): ?>
+    <p class="empty">Ni najdenih promptov. <button type="button" class="link-btn" data-odpri-oddajo>Predlagaj svojega</button>.</p>
+<?php endif; ?>
 </div>
+</main>
+
+<!-- Okno za oddajo prompta: odpre ga gumb "Predlagaj prompt" ali povezava prompti.php#oddaj -->
+<dialog class="oddaja" id="oddaj" aria-labelledby="oddaja-naslov">
+    <button type="button" class="oddaja__zapri" data-zapri-oddajo aria-label="Zapri">&times;</button>
+<?php if (je_prijavljen()): ?>
+    <form class="prompt-form oddaja__form" id="promptForm" method="post" action="prompti.php">
+        <h2 class="form-title" id="oddaja-naslov">Predlagaj prompt</h2>
+        <p class="form-note">Pregledamo ga in ga dodamo med prompte.</p>
+        <?= csrf_polje() ?>
+
+        <label for="promptName">Ime prompta</label>
+        <input type="text" id="promptName" name="promptName" maxlength="150" placeholder="Ime tvojega prompta" required>
+
+        <label for="userPrompt">Prompt</label>
+        <textarea id="userPrompt" name="userPrompt" rows="6" placeholder="Napiši prompt, ki ti deluje…" required></textarea>
+
+        <button type="submit" class="submit-btn">Pošlji v pregled</button>
+    </form>
+<?php else: ?>
+    <div class="prompt-form oddaja__form">
+        <h2 class="form-title" id="oddaja-naslov">Predlagaj prompt</h2>
+        <p class="form-note">Za oddajo prompta se moraš <a href="prijava.php">prijaviti</a> ali <a href="registracija.php">registrirati</a>.</p>
+    </div>
+<?php endif; ?>
+</dialog>
 
 <div class="popup-overlay<?= $poslano ? " show" : "" ?>" id="popup">
     <div class="popup-box">

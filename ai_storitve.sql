@@ -69,3 +69,36 @@ Negative constraints: no warping, no facial drift, no added or missing anatomy, 
 ('MINECRAFT Prompt',
 '{ "task": "image_transformation", "style": { "overall_aesthetic": "High-quality cinematic Minecraft screenshot.", "rendering_technique": "Mixed-media: Photorealistic subject embedded in a voxel-based environment." }, "subject_rules": { "main_subject": "The human person from the reference image must remain completely photorealistic and unchanged. No pixelation or block filters on their body, clothing, or face.", "interacting_objects": "CRITICAL: Any non-human object in direct physical contact with the subject e.g. or nearby pets dogs MUST be converted into Minecraft block models or mobs. A real dog becomes a Minecraft wolf." }, "environment_rules": { "background_analysis": "Analyze the reference image background structure and recreate it entirely out of Minecraft voxel blocks.", "elements": "Trees, terrain, paths, and foliage must be cubic blocks with pixel art textures.", "atmosphere": "Replicate the foggy forest atmosphere using blocky volumetric fog layers appropriate for Minecraft." }, "composition_and_lighting": { "camera": "Maintain the exact camera angle and framing from the reference photo.", "lighting": "Minecraft daylight with gentle haze and consistent block-based shadows." } } enhance',
 1, 1);
+
+-- Naročila (s strani Storitve, plačilo prek Stripe) in tiketi s strani Podpora
+-- Storitve in cene so v storitve.sql
+CREATE TABLE IF NOT EXISTS narocila (
+  id           INT AUTO_INCREMENT PRIMARY KEY,
+  paket_id     INT NULL,
+  storitev     VARCHAR(150) NOT NULL,
+  paket        VARCHAR(60)  NOT NULL,
+  cena         VARCHAR(40)  NOT NULL,
+  cena_centi   INT NULL,
+  mesecno      TINYINT(1) NOT NULL DEFAULT 0,
+  uporabnik_id INT NULL,
+  ime          VARCHAR(100) NOT NULL,
+  email        VARCHAR(255) NOT NULL,
+  opis         TEXT NOT NULL,
+  status       VARCHAR(20) NOT NULL DEFAULT 'caka_placilo',
+  stripe_seja  VARCHAR(255) NULL,
+  ustvarjeno   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  izbrisano    DATETIME NULL,  -- v košu od tega trenutka; po 30 dneh se trajno izbriše
+  FOREIGN KEY (uporabnik_id) REFERENCES uporabniki(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_slovenian_ci;
+
+CREATE TABLE IF NOT EXISTS tiketi (
+  id           INT AUTO_INCREMENT PRIMARY KEY,
+  uporabnik_id INT NULL,
+  ime          VARCHAR(100) NOT NULL,
+  email        VARCHAR(255) NOT NULL,
+  zadeva       VARCHAR(150) NOT NULL,
+  sporocilo    TEXT NOT NULL,
+  status       VARCHAR(20) NOT NULL DEFAULT 'odprt',
+  ustvarjen    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (uporabnik_id) REFERENCES uporabniki(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_slovenian_ci;

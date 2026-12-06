@@ -1,4 +1,4 @@
-// Kopiranje in razširjanje kartic s prompti (prompti.php, knjiznica.php, admin.php)
+// Kopiranje in razširjanje kartic s prompti (prompti.php, admin.php)
 function copyText(id, btn) {
     const text = document.getElementById(id).innerText;
     navigator.clipboard.writeText(text);
@@ -42,4 +42,31 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("popupClose").addEventListener("click", zapri);
         popup.addEventListener("click", e => { if (e.target === popup) zapri(); });
     }
+});
+
+// Okno "Predlagaj prompt" na strani Prompti. Odpre se z gumbom ali s povezavo prompti.php#oddaj.
+document.addEventListener("DOMContentLoaded", function () {
+    const okno = document.getElementById("oddaj");
+    if (!okno || typeof okno.showModal !== "function") return;
+
+    const odpri = () => {
+        if (okno.open) return;
+        okno.showModal();
+        const polje = okno.querySelector("input:not([type=hidden]), a");
+        if (polje) polje.focus();
+    };
+    document.querySelectorAll("[data-odpri-oddajo]").forEach(g => g.addEventListener("click", odpri));
+    okno.querySelector("[data-zapri-oddajo]").addEventListener("click", () => okno.close());
+    // klik na zatemnjeno ozadje zapre okno
+    okno.addEventListener("click", e => { if (e.target === okno) okno.close(); });
+    okno.addEventListener("close", () => {
+        if (location.hash === "#oddaj") history.replaceState(null, "", location.pathname + location.search);
+    });
+    if (location.hash === "#oddaj") odpri();
+    // povezava "Predlagaj prompt" v meniju, ko si že na tej strani
+    window.addEventListener("hashchange", () => { if (location.hash === "#oddaj") odpri(); });
+    document.querySelectorAll('a[href$="#oddaj"]').forEach(a => a.addEventListener("click", e => {
+        e.preventDefault();
+        odpri();
+    }));
 });
