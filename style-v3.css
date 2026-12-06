@@ -97,6 +97,11 @@ button, input, textarea { font: inherit; color: inherit; }
 .container { width: 100%; max-width: 62rem; margin-inline: auto; padding-inline: var(--gutter); }
 body > .container { padding-top: clamp(3rem, 7vw, 6rem); padding-bottom: clamp(4rem, 8vw, 7rem); }
 .container.narrow { max-width: 32rem; }
+/* naročilo in podpora: širši obrazec, ime in email drug ob drugem */
+.container--form { max-width: 46rem; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.field { display: flex; flex-direction: column; min-width: 0; }
+@media (max-width: 640px) { .field-row { grid-template-columns: 1fr; } }
 
 .page-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); animation: rise 620ms var(--ease) both; }
 .page-title {

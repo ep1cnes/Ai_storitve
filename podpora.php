@@ -43,7 +43,7 @@ include "glava.php";
 ?>
 
 <main class="main-content">
-<div class="container narrow">
+<div class="container container--form">
 <?php if ($poslano): ?>
     <div class="prompt-form order-done">
         <h1 class="form-title">Tiket #<?= $poslano ?> je oddan.</h1>
@@ -60,11 +60,16 @@ include "glava.php";
         <?= csrf_polje() ?>
         <div class="hp" aria-hidden="true"><label>Spletna stran <input type="text" name="spletna_stran" tabindex="-1" autocomplete="off"></label></div>
 
-        <label for="ime">Ime</label>
-        <input type="text" id="ime" name="ime" maxlength="100" value="<?= e($ime) ?>" required>
-
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" maxlength="255" value="<?= e($email) ?>" required>
+        <div class="field-row">
+            <div class="field">
+                <label for="ime">Ime</label>
+                <input type="text" id="ime" name="ime" maxlength="100" value="<?= e($ime) ?>" required>
+            </div>
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" maxlength="255" value="<?= e($email) ?>" required>
+            </div>
+        </div>
 
         <label for="zadeva">Zadeva</label>
         <input type="text" id="zadeva" name="zadeva" maxlength="150" value="<?= e($zadeva) ?>" placeholder="Npr. vprašanje o naročilu #12" required>

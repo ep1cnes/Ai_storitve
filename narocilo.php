@@ -71,7 +71,7 @@ include "glava.php";
 ?>
 
 <main class="main-content">
-<div class="container narrow">
+<div class="container container--form">
 
 <?php if ($stanje === "obrazec"): ?>
     <form class="prompt-form order-form" method="post" action="narocilo.php">
@@ -90,11 +90,16 @@ include "glava.php";
         <input type="hidden" name="paket" value="<?= (int)$paket["id"] ?>">
         <div class="hp" aria-hidden="true"><label>Spletna stran <input type="text" name="spletna_stran" tabindex="-1" autocomplete="off"></label></div>
 
-        <label for="ime">Ime in priimek ali podjetje</label>
-        <input type="text" id="ime" name="ime" maxlength="100" value="<?= e($ime) ?>" required>
-
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" maxlength="255" value="<?= e($email) ?>" required>
+        <div class="field-row">
+            <div class="field">
+                <label for="ime">Ime in priimek ali podjetje</label>
+                <input type="text" id="ime" name="ime" maxlength="100" value="<?= e($ime) ?>" required>
+            </div>
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" maxlength="255" value="<?= e($email) ?>" required>
+            </div>
+        </div>
 
         <label for="opis">Kaj potrebuješ?</label>
         <textarea id="opis" name="opis" rows="5" maxlength="5000" placeholder="Opiši izdelek, slog, namen ali povezavo do primera. Slike nam lahko pošlješ kasneje po emailu." required><?= e($opis) ?></textarea>
