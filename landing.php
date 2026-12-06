@@ -44,8 +44,8 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI Storitve · prompti, orodja in tutoriali</title>
-<meta name="description" content="Preizkušeni prompti, izbrana AI orodja in kratki tutoriali. Predlagaj svoj prompt.">
+<title>AI Storitve · slike, videi in avtomatizacija z AI</title>
+<meta name="description" content="AI slike, fotografije izdelkov, oglasi in kratki videi ter avtomatizacija e-novic in objav. Cene so znane vnaprej. Zraven še brezplačni prompti, orodja in tutoriali.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Geist:wght@400..600&display=swap" rel="stylesheet">
@@ -79,11 +79,11 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
       </figure>
 
       <div class="hero__copy" data-sc-cue="0 0.8 0">
-        <h1 class="hero__title">Prompti, ki delujejo. Orodja, ki jih rabiš.</h1>
-        <p class="hero__sub">Preizkušeni prompti, izbrana AI orodja in kratki tutoriali. Vse na enem mestu, v slovenščini.</p>
+        <h1 class="hero__title">Slike in videi z AI. Pripravljeni za objavo.</h1>
+        <p class="hero__sub">Urejamo in ustvarjamo slike, fotografije izdelkov, oglase in kratke videe ter avtomatiziramo e-novice in objave. Cene so znane vnaprej.</p>
         <div class="hero__actions">
-          <a class="btn btn--accent" href="prompti.php#oddaj">Predlagaj prompt</a>
-          <a class="btn btn--ghost" href="prompti.php">Poglej prompte</a>
+          <a class="btn btn--accent" href="storitve.php">Poglej storitve</a>
+          <a class="btn btn--ghost" href="prompti.php">Brezplačni prompti</a>
         </div>
       </div>
 
@@ -267,7 +267,8 @@ $polnila = ["lanka", "ašo", "ernej", "ure", "ika"];
           <li style="--k:3"><a class="board__row" href="tutorials.php"><span class="board__name">Tutoriali</span><span class="board__what">Kratki posnetki naših članov</span></a></li>
         </ul>
         <div class="close__act">
-          <a class="btn btn--accent" href="prompti.php#oddaj">Predlagaj prompt</a>
+          <a class="btn btn--accent" href="storitve.php">Poglej storitve</a>
+          <a class="bar__link" href="prompti.php#oddaj">Predlagaj prompt</a>
           <?php if (!$prijavljen): ?><a class="bar__link" href="registracija.php">Registracija</a><?php endif; ?>
           <a class="bar__link" href="#zacetek">Na začetek</a>
         </div>
